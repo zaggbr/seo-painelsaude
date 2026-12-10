@@ -1,0 +1,87 @@
+---
+// Fachada do vídeo: só a miniatura. Com youtube_id, um clique troca pelo iframe
+// do youtube-nocookie (script em PaginaPerguntasScript). Sem JS, vira link.
+import { infoImagem } from '../../lib/perguntas/carregar';
+
+interface Props {
+  youtubeId: string | null;
+  miniatura: string | null;
+  titulo: string;
+  eager?: boolean;
+}
+const { youtubeId, miniatura, titulo, eager = false } = Astro.props;
+const info = miniatura ? infoImagem(miniatura) : null;
+const w = info?.width ?? 270;
+const h = info?.height ?? 480;
+const img = miniatura
+  ? { src: miniatura, width: w, height: h, alt: youtubeId ? '' : `Quadro do vídeo: ${titulo}` }
+  : null;
+---
+{img && (
+  <div class="pg-video" style={`aspect-ratio:${w}/${h}`}>
+    {youtubeId ? (
+      <a
+        class="pg-video-link"
+        href={`https://www.youtube.com/watch?v=${youtubeId}`}
+        data-yt={youtubeId}
+        data-titulo={titulo}
+        rel="noopener"
+      >
+        <img src={img.src} width={img.width} height={img.height} alt={img.alt}
+          loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+        <span class="pg-play" aria-hidden="true"></span>
+        <span class="pg-sr">Assistir ao vídeo: {titulo}</span>
+      </a>
+    ) : (
+      <img src={img.src} width={img.width} height={img.height} alt={img.alt}
+        loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+    )}
+  </div>
+)}
+
+<style>
+  .pg-video {
+    position: relative;
+    width: 100%;
+    max-width: 270px;
+    margin: 1rem 0 1.25rem;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0d1b2a;
+  }
+  .pg-video img, .pg-video :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+  }
+  .pg-video-link { display: block; height: 100%; }
+  .pg-play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    border-radius: 50%;
+    background: rgba(13, 27, 42, 0.72);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+  .pg-play::after {
+    content: '';
+    position: absolute;
+    left: 26px;
+    top: 20px;
+    border-style: solid;
+    border-width: 12px 0 12px 20px;
+    border-color: transparent transparent transparent #fff;
+  }
+  .pg-video-link:hover .pg-play, .pg-video-link:focus-visible .pg-play { background: #1565c0; }
+  .pg-sr {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>

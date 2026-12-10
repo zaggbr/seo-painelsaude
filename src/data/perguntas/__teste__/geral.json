@@ -1,0 +1,26 @@
+{
+  "silo": "geral",
+  "nome": "SUS e direitos",
+  "titulo": "Perguntas sobre SUS e direitos em saúde",
+  "intro": "Dados de teste. Perguntas que não pertencem a um silo de profissão: SUS, benefícios e termos de saúde.",
+  "url_guia": null,
+  "curso": null,
+  "perguntas": [
+    {
+      "id": "farmacia-popular-gratis",
+      "pergunta": "Quais remédios são de graça na Farmácia Popular?",
+      "termo": "farmácia popular remédios grátis",
+      "letra": "A",
+      "resposta_curta": "Remédios para pressão alta, diabetes e asma saem de graça na Farmácia Popular, além de outros itens da lista do programa. Basta levar a receita dentro da validade, um documento com foto e o CPF a uma farmácia credenciada. A lista completa fica no site do Ministério da Saúde.",
+      "resposta_md": "A receita pode ser do SUS ou particular. Confira na farmácia se ela participa do programa antes de ir.",
+      "fontes": [
+        { "nome": "Ministério da Saúde: Farmácia Popular", "url": "https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular" }
+      ],
+      "sensivel": false,
+      "proximo_passo": { "tipo": "silo", "texto": "Ver todas as perguntas", "url": "/perguntas/" },
+      "video": { "youtube_id": null, "miniatura": null, "publicado": "2026-12-19" },
+      "semana": "2026-W52",
+      "revisado": "2026-12-19"
+    }
+  ]
+}

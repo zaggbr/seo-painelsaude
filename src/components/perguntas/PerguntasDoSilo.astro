@@ -1,0 +1,34 @@
+---
+// Bloco "Perguntas dos nossos vídeos" para a página-guia de um silo.
+// Uso: <PerguntasDoSilo silo="cuidador-de-idosos" />. Sem perguntas, não mostra nada.
+import { SILOS, MODO_TESTE, urlPergunta, urlSilo } from '../../lib/perguntas/carregar';
+
+interface Props { silo: string }
+const s = MODO_TESTE ? undefined : SILOS.find((x) => x.silo === Astro.props.silo);
+const ultimas = s?.perguntas.slice(0, 3) ?? [];
+---
+{s && ultimas.length > 0 && (
+  <section class="pg-dosilo">
+    <h2>Perguntas dos nossos vídeos</h2>
+    <ul>
+      {ultimas.map((p) => <li><a href={urlPergunta(s.silo, p.id)}>{p.pergunta}</a></li>)}
+    </ul>
+    <a class="pg-dosilo-todas" href={urlSilo(s.silo)}>Ver todas ({s.perguntas.length})</a>
+  </section>
+)}
+
+<style>
+  .pg-dosilo {
+    background: #f0f7ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin: 2rem 0;
+  }
+  .pg-dosilo h2 { font-size: 1.1rem; margin: 0 0 0.75rem; color: #0d1b2a; }
+  .pg-dosilo ul { list-style: none; padding: 0; margin: 0 0 0.75rem; }
+  .pg-dosilo li { margin: 0.4rem 0; }
+  .pg-dosilo a { color: #1565c0; text-decoration: none; }
+  .pg-dosilo a:hover { text-decoration: underline; }
+  .pg-dosilo-todas { font-weight: 600; }
+</style>
