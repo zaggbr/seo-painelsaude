@@ -10,7 +10,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "lastmod": "node scripts/atualizar-lastmod.mjs"
+    "lastmod": "node scripts/atualizar-lastmod.mjs",
+    "check:perguntas": "node scripts/check-perguntas.mjs",
+    "dev:perguntas": "PERGUNTAS_TESTE=1 astro dev",
+    "build:perguntas": "PERGUNTAS_TESTE=1 astro build"
   },
   "dependencies": {
     "astro": "^6.3.3",

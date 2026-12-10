@@ -1,0 +1,9 @@
+# Cloudflare Pages: cache só das páginas de perguntas e das imagens delas.
+# HTML: navegador revalida a cada 5 min; pode servir cópia antiga enquanto revalida.
+/perguntas/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/sitemap-perguntas.xml
+  Cache-Control: public, max-age=3600
+# Imagens: nome fixo por pergunta; 7 dias.
+/img/*
+  Cache-Control: public, max-age=604800

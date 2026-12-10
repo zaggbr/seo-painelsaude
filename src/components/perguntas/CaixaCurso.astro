@@ -1,0 +1,59 @@
+---
+import { infoImagem, urlCurso, type Curso } from '../../lib/perguntas/carregar';
+
+interface Props {
+  curso: Curso;
+  silo: string;
+  chamada?: string;
+  botao?: string;
+}
+const { curso, silo, chamada, botao = 'Conheça o curso' } = Astro.props;
+const info = infoImagem(curso.imagem);
+const href = urlCurso(curso.url, silo);
+---
+<aside class="pg-curso">
+  {info && (
+    <img src={curso.imagem} width={info.width} height={info.height} alt="" loading="lazy" decoding="async" />
+  )}
+  <div class="pg-curso-txt">
+    {chamada && <p class="pg-curso-chamada">{chamada}</p>}
+    <p class="pg-curso-nome">{curso.nome}</p>
+    <a class="pg-curso-btn" href={href} target="_blank" rel="noopener">{botao}</a>
+  </div>
+</aside>
+
+<style>
+  .pg-curso {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    background: #f0f7ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1.25rem 0;
+  }
+  .pg-curso img {
+    width: 140px;
+    height: auto;
+    flex-shrink: 0;
+    border-radius: 8px;
+  }
+  .pg-curso-txt { min-width: 0; }
+  .pg-curso-chamada { font-size: 0.9rem; color: #334155; margin: 0 0 0.25rem; }
+  .pg-curso-nome { font-weight: 700; color: #0d1b2a; margin: 0 0 0.75rem; line-height: 1.35; }
+  .pg-curso-btn {
+    display: inline-block;
+    background: #1565c0;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.6rem 1.1rem;
+    border-radius: 8px;
+  }
+  .pg-curso-btn:hover, .pg-curso-btn:focus-visible { background: #0d47a1; }
+  @media (max-width: 480px) {
+    .pg-curso { flex-direction: column; align-items: flex-start; }
+    .pg-curso img { width: 100%; }
+  }
+</style>
