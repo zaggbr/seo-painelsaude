@@ -120,3 +120,26 @@ export function rotuloDia(data: string): string {
   const [, m, d] = data.split('-').map(Number);
   return `${d} ${MESES[m - 1]}`;
 }
+
+// Cards permanentes das páginas de tema (CVIs de profissão e guias), para o hub.
+// Imagem: capa do vídeo mais recente daquele tema (qualquer data), até o tema ter imagem própria.
+export interface CardTemaPagina { slug: string; titulo: string; resumo: string; imagem: string; tipo: string; data: string }
+
+export function cardsTemas(): CardTemaPagina[] {
+  const itens = Object.values(arquivosCiclos)
+    .flatMap((m: any) => (m.default?.itens ?? []) as ItemCiclo[])
+    .sort((a, b) => b.data.localeCompare(a.data));
+  return Object.entries(temas)
+    .map(([slug, t]) => {
+      const capa = t.imagem ? `/em-foco/img/${slug}.webp` : itens.find((i) => i.tema === slug)?.imagem;
+      return {
+        slug,
+        titulo: t.hubTitle ?? t.titulo,
+        resumo: t.hubSubtitle ?? t.metaDescription,
+        imagem: capa ?? '/em-foco/img/padrao.webp',
+        tipo: t.curso ? 'Profissão' : 'Guia',
+        data: t.dataAtualizacao as string,
+      };
+    })
+    .sort((a, b) => b.data.localeCompare(a.data) || a.slug.localeCompare(b.slug));
+}

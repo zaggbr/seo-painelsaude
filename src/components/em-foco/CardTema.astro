@@ -1,119 +1,79 @@
 ---
-import type { ItemResolvido } from '../../lib/em-foco/dados';
-import { rotuloDia } from '../../lib/em-foco/dados';
-
+// Card do hub /em-foco/ no modelo de educta.online/novos-caminhos/:
+// largura total no celular, imagem grande em cima, título, resumo e chamada.
 export interface Props {
-  item: ItemResolvido;
-  variante: 'destaque' | 'linha' | 'grade';
-  prioridade?: boolean; // LCP: só o primeiro card da página
-  novo?: boolean;
+  id: string;
+  href: string;
+  externo?: boolean;
+  imagem: string;
+  titulo: string;
+  resumo: string;
+  cor?: string;
+  selo?: string;          // ex.: "Novo", "Profissão"
+  data?: string;          // AAAA-MM-DD
+  prioridade?: boolean;   // LCP: só o primeiro card da página
 }
-const { item, variante, prioridade = false, novo = false } = Astro.props;
-const rel = item.externo ? 'sponsored noopener' : undefined;
-const dominio = item.externo ? new URL(item.href).hostname.replace(/^www\./, '') : null;
+const { id, href, externo = false, imagem, titulo, resumo, cor = '#00897B', selo, data, prioridade = false } = Astro.props;
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const rotulo = data ? `${Number(data.slice(8, 10))} ${MESES[Number(data.slice(5, 7)) - 1]}` : null;
+const dominio = externo ? new URL(href).hostname.replace(/^www\./, '') : null;
 ---
-<a
-  id={item.ancora}
-  href={item.href}
-  rel={rel}
-  class={`ef-card ef-${variante}`}
-  data-tipo={item.tipo}
->
+<a id={id} href={href} rel={externo ? 'sponsored noopener' : undefined} class="ef-card" style={`--cor:${cor}`}>
   <span class="ef-img">
     <img
-      src={item.imagem}
+      src={imagem}
       alt=""
       width="480"
       height="480"
       loading={prioridade ? 'eager' : 'lazy'}
       fetchpriority={prioridade ? 'high' : undefined}
-      decoding={prioridade ? 'sync' : 'async'}
+      decoding="async"
     />
   </span>
-  <span class="ef-texto">
-    <span class="ef-meta">
-      {novo && <span class="ef-novo">Novo</span>}
-      <time datetime={item.data}>{rotuloDia(item.data)}</time>
-    </span>
-    <span class="ef-titulo">{item.chamada}</span>
-    <span class="ef-resumo">{item.resumo}</span>
-    <span class="ef-cta" aria-hidden="true">
-      {dominio ? `Ver em ${dominio} ↗` : 'Ler o guia →'}
-    </span>
+  <span class="ef-corpo">
+    {(selo || rotulo) && (
+      <span class="ef-meta">
+        {selo && <span class="ef-selo">{selo}</span>}
+        {rotulo && <time datetime={data}>{rotulo}</time>}
+      </span>
+    )}
+    <span class="ef-titulo">{titulo}</span>
+    <span class="ef-resumo">{resumo}</span>
+    <span class="ef-cta" aria-hidden="true">{dominio ? `Ver em ${dominio} ↗` : 'Ler o guia →'}</span>
   </span>
 </a>
 
 <style>
   .ef-card {
     display: flex;
-    gap: 0.85rem;
-    align-items: stretch;
-    background: #fff;
-    border: 1px solid #e5e5e5;
+    flex-direction: column;
     border-radius: 12px;
-    padding: 0.65rem;
-    text-decoration: none;
-    color: #222;
-    scroll-margin-top: 1rem;
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-  }
-  .ef-card:hover, .ef-card:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.07);
-    border-color: #00897B;
-  }
-  .ef-card:focus-visible { outline: 3px solid #00897B; outline-offset: 2px; }
-  .ef-card:target { border-color: #00897B; box-shadow: 0 0 0 3px rgba(0,137,123,0.25); }
-
-  .ef-img {
-    flex-shrink: 0;
-    width: 96px;
-    aspect-ratio: 1 / 1;
-    border-radius: 8px;
     overflow: hidden;
-    background: #ece6da;
+    border-top: 6px solid var(--cor);
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    text-decoration: none;
+    color: inherit;
+    scroll-margin-top: 1rem;
+    transition: box-shadow 0.15s, transform 0.15s;
   }
+  .ef-card:hover, .ef-card:focus-visible { box-shadow: 0 6px 20px rgba(0,0,0,0.14); transform: translateY(-2px); }
+  .ef-card:focus-visible { outline: 3px solid var(--cor); outline-offset: 2px; }
+  .ef-card:target { box-shadow: 0 0 0 3px var(--cor); }
+
+  .ef-img { display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #ece6da; }
   .ef-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  .ef-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.3rem; }
-  .ef-meta { display: flex; align-items: center; gap: 0.45rem; font-size: 0.72rem; color: #888; }
-  .ef-novo {
-    background: #00695C; color: #fff; font-weight: 700; font-size: 0.62rem;
-    padding: 0.1rem 0.45rem; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.04em;
+  .ef-corpo { display: flex; flex-direction: column; gap: 0.45rem; padding: 1rem 1.15rem 1.15rem; flex: 1; }
+  .ef-meta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: #777; }
+  .ef-selo {
+    background: var(--cor); color: #fff; font-weight: 700; font-size: 0.66rem;
+    padding: 0.15rem 0.5rem; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.04em;
   }
-  .ef-titulo { font-size: 0.98rem; font-weight: 700; line-height: 1.3; color: #222; }
+  .ef-titulo { font-size: 1.15rem; font-weight: 700; line-height: 1.3; color: #111; }
   .ef-resumo {
-    font-size: 0.82rem; color: #475569; line-height: 1.45;
+    font-size: 0.98rem; color: #444; line-height: 1.5;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .ef-cta { margin-top: auto; font-size: 0.8rem; font-weight: 600; color: #00897B; }
-
-  /* Destaque: no celular é uma linha maior; no desktop, o card grande da home */
-  .ef-destaque .ef-img { width: 120px; }
-  .ef-destaque .ef-titulo { font-size: 1.05rem; }
-
-  /* Linha (demais itens da semana): no celular só título, para caber mais cards na 1ª dobra */
-  .ef-linha .ef-img { width: 72px; }
-  @media (max-width: 759px) {
-    .ef-linha { padding: 0.5rem; align-items: center; }
-    .ef-linha .ef-resumo, .ef-linha .ef-cta { display: none; }
-    .ef-linha .ef-titulo { font-size: 0.93rem; }
-  }
-
-  /* Grade (semanas anteriores) */
-  .ef-grade .ef-img { width: 84px; }
-  .ef-grade .ef-titulo { font-size: 0.92rem; }
-  .ef-grade .ef-resumo { -webkit-line-clamp: 2; }
-
-  @media (min-width: 760px) {
-    .ef-destaque { flex-direction: column; padding: 0; overflow: hidden; border-radius: 16px; height: 100%; }
-    .ef-destaque .ef-img { width: 100%; aspect-ratio: 1 / 1; border-radius: 0; max-height: 420px; }
-    .ef-destaque .ef-texto { padding: 0 1.1rem 1.1rem; }
-    .ef-destaque .ef-titulo { font-size: 1.25rem; font-weight: 800; line-height: 1.3; }
-    .ef-destaque .ef-resumo { font-size: 0.9rem; -webkit-line-clamp: 3; }
-
-    .ef-grade { flex-direction: column; padding: 0; overflow: hidden; }
-    .ef-grade .ef-img { width: 100%; border-radius: 0; aspect-ratio: 16 / 10; }
-    .ef-grade .ef-texto { padding: 0 0.9rem 0.9rem; }
-  }
+  .ef-cta { margin-top: auto; padding-top: 0.5rem; font-size: 0.95rem; font-weight: 600; color: var(--cor); }
 </style>

@@ -1,6 +1,8 @@
 {
   "titulo": "Técnico em farmácia: o que ele confere no balcão e como é o caminho até essa função",
   "slug": "tecnico-em-farmacia",
+  "hubTitle": "Técnico em farmácia: o que ele confere no balcão",
+  "hubSubtitle": "Formação de nível médio, sem inscrição no CRF, sempre junto do farmacêutico.",
   "metaTitle": "Técnico em farmácia: o que faz, registro e como se formar",
   "metaDescription": "O técnico em farmácia trabalha sob responsabilidade do farmacêutico e não se inscreve no CRF. Veja o que ele faz no balcão e como chegar lá.",
   "dataPublicacao": "2026-12-11",
@@ -80,8 +82,20 @@
     "tipo": "tecnico"
   },
   "fontes": [
-    { "afirmacao": "CFF, perguntas frequentes: técnicos em farmácia não são inscritos nos CRFs", "url": "https://site.cff.org.br/fale-com-cff", "data": "2026-12-10" },
-    { "afirmacao": "Lei 13.021/2014, arts. 5º e 6º, I: farmacêutico presente durante todo o horário de funcionamento", "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13021.htm", "data": "2026-12-10" },
-    { "afirmacao": "Ministério da Saúde, Farmácia Popular: documento com foto, CPF e receita válida para a retirada", "url": "https://www.gov.br/saude/pt-br/assuntos/saude-com-ciencia/noticias/2025/junho/farmacia-popular-tire-suas-duvidas-sobre-o-programa", "data": "2026-12-10" }
+    {
+      "afirmacao": "CFF, perguntas frequentes: técnicos em farmácia não são inscritos nos CRFs",
+      "url": "https://site.cff.org.br/fale-com-cff",
+      "data": "2026-12-10"
+    },
+    {
+      "afirmacao": "Lei 13.021/2014, arts. 5º e 6º, I: farmacêutico presente durante todo o horário de funcionamento",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13021.htm",
+      "data": "2026-12-10"
+    },
+    {
+      "afirmacao": "Ministério da Saúde, Farmácia Popular: documento com foto, CPF e receita válida para a retirada",
+      "url": "https://www.gov.br/saude/pt-br/assuntos/saude-com-ciencia/noticias/2025/junho/farmacia-popular-tire-suas-duvidas-sobre-o-programa",
+      "data": "2026-12-10"
+    }
   ]
 }

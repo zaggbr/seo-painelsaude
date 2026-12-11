@@ -1,6 +1,8 @@
 {
   "titulo": "Agente comunitário de saúde: como se chega lá, da seleção da prefeitura ao trabalho casa a casa",
   "slug": "agente-comunitario-de-saude",
+  "hubTitle": "Agente comunitário de saúde: como se chega lá",
+  "hubSubtitle": "Quem escolhe é a prefeitura, por seleção pública. Veja os requisitos e onde entra o curso técnico.",
   "metaTitle": "Agente comunitário de saúde: requisitos e como entrar",
   "metaDescription": "Quem escolhe o ACS é a prefeitura, por seleção pública. Veja os requisitos da Lei 11.350/2006, o que o agente faz e onde entra o curso técnico.",
   "dataPublicacao": "2026-12-11",
@@ -91,9 +93,25 @@
     "tipo": "tecnico"
   },
   "fontes": [
-    { "afirmacao": "Lei 11.350/2006, art. 3º: atribuições do ACS; § 4º: atividades que exigem curso técnico concluído", "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11350.htm", "data": "2026-12-11" },
-    { "afirmacao": "Lei 11.350/2006, art. 6º: requisitos (residência desde o edital, formação inicial de 40 horas, ensino médio)", "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11350.htm", "data": "2026-12-11" },
-    { "afirmacao": "Lei 11.350/2006, art. 9º: contratação precedida de processo seletivo público", "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11350.htm", "data": "2026-12-11" },
-    { "afirmacao": "EC 120/2022, art. 198, § 9º: vencimento do ACS não inferior a dois salários mínimos", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc120.htm", "data": "2026-12-11" }
+    {
+      "afirmacao": "Lei 11.350/2006, art. 3º: atribuições do ACS; § 4º: atividades que exigem curso técnico concluído",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11350.htm",
+      "data": "2026-12-11"
+    },
+    {
+      "afirmacao": "Lei 11.350/2006, art. 6º: requisitos (residência desde o edital, formação inicial de 40 horas, ensino médio)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11350.htm",
+      "data": "2026-12-11"
+    },
+    {
+      "afirmacao": "Lei 11.350/2006, art. 9º: contratação precedida de processo seletivo público",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11350.htm",
+      "data": "2026-12-11"
+    },
+    {
+      "afirmacao": "EC 120/2022, art. 198, § 9º: vencimento do ACS não inferior a dois salários mínimos",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc120.htm",
+      "data": "2026-12-11"
+    }
   ]
 }

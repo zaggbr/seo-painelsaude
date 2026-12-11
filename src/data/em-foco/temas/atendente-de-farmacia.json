@@ -1,6 +1,8 @@
 {
   "titulo": "Atendente de farmácia não é técnico nem farmacêutico: quem faz o quê no balcão e por onde começar",
   "slug": "atendente-de-farmacia",
+  "hubTitle": "Atendente de farmácia não é técnico nem farmacêutico",
+  "hubSubtitle": "Quem faz o quê no balcão, quem precisa de conselho e por onde começar.",
   "metaTitle": "Atendente de farmácia: o que faz e como começar na área",
   "metaDescription": "Atendente, técnico e farmacêutico têm papéis diferentes na farmácia. Veja o que a lei diz, quem precisa de conselho e por onde começar no balcão.",
   "dataPublicacao": "2026-12-11",
@@ -83,8 +85,20 @@
     "tipo": "livre"
   },
   "fontes": [
-    { "afirmacao": "Lei 13.021/2014, arts. 5º e 6º, I: farmacêutico presente durante todo o horário de funcionamento", "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13021.htm", "data": "2026-12-10" },
-    { "afirmacao": "CFF, perguntas frequentes: técnicos em farmácia não são inscritos nos CRFs", "url": "https://site.cff.org.br/fale-com-cff", "data": "2026-12-10" },
-    { "afirmacao": "Lei 13.021/2014, art. 3º: farmácia como unidade de prestação de assistência farmacêutica e saúde", "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13021.htm", "data": "2026-12-10" }
+    {
+      "afirmacao": "Lei 13.021/2014, arts. 5º e 6º, I: farmacêutico presente durante todo o horário de funcionamento",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13021.htm",
+      "data": "2026-12-10"
+    },
+    {
+      "afirmacao": "CFF, perguntas frequentes: técnicos em farmácia não são inscritos nos CRFs",
+      "url": "https://site.cff.org.br/fale-com-cff",
+      "data": "2026-12-10"
+    },
+    {
+      "afirmacao": "Lei 13.021/2014, art. 3º: farmácia como unidade de prestação de assistência farmacêutica e saúde",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13021.htm",
+      "data": "2026-12-10"
+    }
   ]
 }
