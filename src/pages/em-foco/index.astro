@@ -1,0 +1,147 @@
+---
+// Hub "link na bio" dos vídeos do PainelSaúde: painelsaude.com.br/em-foco/
+// Cumulativo, do mais novo para o mais antigo. Ciclo ativo na primeira dobra.
+// Sem UTM em link interno. Anúncio só depois do ciclo ativo (fora da 1ª dobra).
+import Layout from '../../layouts/Layout.astro';
+import CardTema from '../../components/em-foco/CardTema.astro';
+import { carregarCiclos, rotuloPeriodo } from '../../lib/em-foco/dados';
+
+const ciclos = carregarCiclos();
+const [ativo, ...anteriores] = ciclos;
+const [destaque, ...demais] = ativo?.itens ?? [];
+
+const BASE = 'https://painelsaude.com.br';
+const canonical = `${BASE}/em-foco/`;
+const todos = ciclos.flatMap((c) => c.itens);
+const titulo = 'Em foco: os temas dos vídeos do PainelSaúde';
+const descricao = 'Viu um vídeo do PainelSaúde? Aqui estão os temas da semana, do mais novo para o mais antigo, com o guia completo de cada um: SUS, Farmácia Popular e profissões da saúde.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Em foco',
+    description: descricao,
+    url: canonical,
+    inLanguage: 'pt-BR',
+    isPartOf: { '@type': 'WebSite', name: 'PainelSaúde', url: BASE },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: todos.length,
+      itemListElement: todos.map((it, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: it.chamada,
+        url: it.externo ? `${canonical}#${it.ancora}` : new URL(it.href, BASE).toString(),
+      })),
+    },
+  },
+];
+const breadcrumbs = [
+  { name: 'Início', item: `${BASE}/` },
+  { name: 'Em foco', item: canonical },
+];
+---
+<Layout title={titulo} description={descricao} canonical={canonical} image={destaque ? `${BASE}${destaque.imagem}` : undefined} breadcrumbs={breadcrumbs}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <div class="ef-hub">
+    <header class="ef-cab">
+      <p class="ef-kicker">Viu nosso vídeo? Toque no tema.</p>
+      <h1>Em foco</h1>
+      <p class="ef-intro">Os temas dos vídeos do PainelSaúde, do mais novo para o mais antigo.</p>
+    </header>
+
+    {ativo ? (
+      <section class="ef-ciclo ef-ativo" aria-labelledby="ef-semana">
+        <div class="ef-sec-cab">
+          <h2 id="ef-semana">Esta semana</h2>
+          <span class="ef-periodo">{ativo.titulo} · {rotuloPeriodo(ativo.inicio, ativo.fim)}</span>
+        </div>
+        <div class="ef-ativo-grid">
+          <div class="ef-ativo-principal">
+            <CardTema item={destaque} variante="destaque" prioridade novo />
+          </div>
+          {demais.length > 0 && (
+            <div class="ef-ativo-lista">
+              {demais.map((it) => <CardTema item={it} variante="linha" />)}
+            </div>
+          )}
+        </div>
+      </section>
+    ) : (
+      <p class="ef-vazio">Os temas da semana entram aqui assim que o primeiro vídeo for publicado.</p>
+    )}
+
+    <!-- Anúncio: depois do ciclo ativo, fora da primeira dobra -->
+    <div class="zgc-ad-bloco">
+      <span class="zgc-ad-label">Publicidade</span>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-6307491010120109"
+           data-ad-slot="1863988809"
+           data-ad-format="horizontal"
+           data-full-width-responsive="true"></ins>
+      <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    {anteriores.length > 0 && (
+      <section class="ef-anteriores" aria-labelledby="ef-ant">
+        <div class="ef-sec-cab">
+          <h2 id="ef-ant">Semanas anteriores</h2>
+        </div>
+        {anteriores.map((c) => (
+          <div class="ef-ciclo">
+            <h3 class="ef-ciclo-tit">{c.titulo} <span>· {rotuloPeriodo(c.inicio, c.fim)}</span></h3>
+            <div class="ef-grade">
+              {c.itens.map((it) => <CardTema item={it} variante="grade" />)}
+            </div>
+          </div>
+        ))}
+      </section>
+    )}
+
+    <p class="ef-aviso">Conteúdo informativo, com base em fontes oficiais. Não substitui consulta com um profissional de saúde.</p>
+  </div>
+</Layout>
+
+<style>
+  .ef-hub { max-width: 1040px; margin: 0 auto; }
+  .ef-cab { margin: -0.75rem 0 1rem; }
+  .ef-kicker {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #00695C; margin: 0 0 0.3rem;
+  }
+  .ef-cab h1 { font-size: 1.7rem; font-weight: 800; line-height: 1.1; color: #111; margin: 0 0 0.35rem; }
+  .ef-intro { color: #555; font-size: 0.9rem; line-height: 1.5; max-width: 55ch; }
+
+  .ef-sec-cab {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem;
+    border-bottom: 2px solid #111; padding-bottom: 0.4rem; margin-bottom: 0.9rem;
+  }
+  .ef-sec-cab h2 { font-size: 1.25rem; font-weight: 800; color: #222; }
+  .ef-periodo { font-size: 0.8rem; color: #888; }
+
+  .ef-ativo-grid { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
+  .ef-ativo-lista { display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .ef-anteriores { margin-top: 1.5rem; }
+  .ef-ciclo-tit { font-size: 1rem; font-weight: 700; color: #333; margin: 1.25rem 0 0.75rem; }
+  .ef-ciclo-tit span { font-weight: 400; color: #888; font-size: 0.85rem; }
+  .ef-grade { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+
+  .ef-vazio { padding: 2rem 1rem; text-align: center; border: 1px dashed #e5e5e5; border-radius: 12px; color: #666; }
+  .ef-aviso { margin-top: 2rem; font-size: 0.78rem; color: #888; text-align: center; }
+
+  @media (max-width: 759px) {
+    .ef-sec-cab { margin-bottom: 0.7rem; }
+    .ef-sec-cab h2 { font-size: 1.1rem; }
+    .ef-periodo { font-size: 0.75rem; }
+  }
+  @media (min-width: 760px) {
+    .ef-cab { margin-top: 0.25rem; }
+    .ef-cab h1 { font-size: 2.3rem; }
+    .ef-ativo-grid { grid-template-columns: 1.1fr 1fr; gap: 1.1rem; align-items: start; }
+    .ef-grade { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  }
+</style>

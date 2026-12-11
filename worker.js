@@ -10,6 +10,9 @@ var worker_default = {
         path.startsWith("/simuladores") ||
         path === "/responde" ||
         path.startsWith("/responde/") ||
+        path === "/em-foco" ||
+        path.startsWith("/em-foco/") ||
+        path.startsWith("/sitemap-em-foco") ||
         path.startsWith("/_astro") ||
         path.startsWith("/sitemap-planos") ||
         path.startsWith("/sitemap-simuladores") ||

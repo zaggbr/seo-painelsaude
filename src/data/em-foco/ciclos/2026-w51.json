@@ -1,0 +1,83 @@
+{
+  "ciclo": "2026-W51",
+  "titulo": "Farmácia Popular, SUS e profissões da farmácia",
+  "itens": [
+    {
+      "id": "ps-w51-1-farmacia-popular-fralda",
+      "data": "2026-12-11",
+      "tipo": "A",
+      "ancora": "farmacia-popular-fralda",
+      "chamada": "Farmácia popular dá até fralda de graça? Veja quem pode",
+      "resumo": "São 41 itens gratuitos desde fevereiro de 2025, incluindo fralda geriátrica (60 anos ou mais ou pessoa com deficiência, com receita, laudo ou atestado). Absorvente sai pelo Dignidade Menstrual, para quem está no CadÚnico.",
+      "tema": "farmacia-popular",
+      "destinoProvisorio": "https://meu.painelsaude.com.br/glossario/farmacia-popular/",
+      "imagem": "/em-foco/img/ps-w51-1-farmacia-popular-fralda.webp"
+    },
+    {
+      "id": "ps-w51-2-tecnico-em-farmacia-balcao",
+      "data": "2026-12-12",
+      "tipo": "C",
+      "ancora": "tecnico-farmacia-balcao",
+      "chamada": "Técnico em farmácia: o que ele confere no balcão",
+      "resumo": "No Farmácia Popular, a conferência passa pela receita (CRM, assinatura, data, nome do paciente), pelo documento com CPF e pela validade.",
+      "tema": "tecnico-em-farmacia",
+      "destinoProvisorio": "https://educta.com.br/curso/db64d91f-cc6b-494f-9f8f-7dd485fd30c2",
+      "imagem": "/em-foco/img/ps-w51-2-tecnico-em-farmacia-balcao.webp"
+    },
+    {
+      "id": "ps-w51-3-farmacia-popular-o-que-levar",
+      "data": "2026-12-13",
+      "tipo": "A",
+      "ancora": "farmacia-popular-o-que-levar",
+      "chamada": "Farmácia popular como funciona: o que levar no balcão",
+      "resumo": "Não precisa de cadastro: leve documento com foto, CPF e receita dentro da validade, do SUS ou particular.",
+      "tema": "farmacia-popular",
+      "destinoProvisorio": "https://meu.painelsaude.com.br/sus/medicamento-gratuito-sus-lista/",
+      "imagem": "/em-foco/img/ps-w51-3-farmacia-popular-o-que-levar.webp"
+    },
+    {
+      "id": "ps-w51-4-agente-comunitario-de-saude",
+      "data": "2026-12-14",
+      "tipo": "C",
+      "ancora": "agente-comunitario-de-saude",
+      "chamada": "Agente comunitário de saúde: como se chega lá",
+      "resumo": "Quem escolhe o ACS é o município, por seleção pública. Requisitos: morar na área desde o edital, ensino médio e formação inicial.",
+      "tema": "agente-comunitario-de-saude",
+      "destinoProvisorio": "https://educta.com.br/curso/ce9049fd-c374-41dd-a132-404a418afed3",
+      "imagem": "/em-foco/img/ps-w51-4-agente-comunitario-de-saude.webp"
+    },
+    {
+      "id": "ps-w51-5-saude-publica-sus-plano",
+      "data": "2026-12-15",
+      "tipo": "A",
+      "ancora": "sus-quem-tem-plano",
+      "chamada": "Saúde pública e SUS: é só pra quem não tem plano?",
+      "resumo": "A saúde é direito de todos e o acesso ao SUS é universal, com ou sem plano.",
+      "tema": "sus",
+      "destinoProvisorio": "https://meu.painelsaude.com.br/sus/sus-o-que-cobre/",
+      "imagem": "/em-foco/img/ps-w51-5-saude-publica-sus-plano.webp"
+    },
+    {
+      "id": "ps-w51-6-atendente-de-farmacia-nao-e-tecnico",
+      "data": "2026-12-16",
+      "tipo": "C",
+      "ancora": "atendente-farmacia-tecnico",
+      "chamada": "Atendente de farmácia não é técnico: entenda a diferença",
+      "resumo": "Farmacêutico, técnico e atendente são funções diferentes. O farmacêutico precisa estar presente em todo o horário e é o único inscrito no conselho de farmácia.",
+      "tema": "atendente-de-farmacia",
+      "destinoProvisorio": "https://educta.com.br/curso/b07b5d4d-1952-4026-9931-d3bf48375e7e",
+      "imagem": "/em-foco/img/ps-w51-6-atendente-de-farmacia-nao-e-tecnico.webp"
+    },
+    {
+      "id": "ps-w51-7-farmacia-popular-cobranca",
+      "data": "2026-12-17",
+      "tipo": "A",
+      "ancora": "farmacia-popular-cobranca",
+      "chamada": "Farmácia popular 2026: cobraram? Saiba onde denunciar",
+      "resumo": "Os itens do Farmácia Popular são gratuitos desde fevereiro de 2025: zero real, sem taxa. O Ministério da Saúde orienta rejeitar cobranças.",
+      "tema": "farmacia-popular",
+      "destinoProvisorio": "https://meu.painelsaude.com.br/glossario/farmacia-popular/",
+      "imagem": "/em-foco/img/ps-w51-7-farmacia-popular-cobranca.webp"
+    }
+  ]
+}

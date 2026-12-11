@@ -1,0 +1,116 @@
+---
+// Página filha /em-foco/<tema>/ — CVI de profissão ou guia de serviço (T1).
+// Um JSON por tema em src/data/em-foco/temas/<slug>.json. Sem JSON, nenhuma página é gerada,
+// e o card do hub usa o destinoProvisorio do ciclo.
+// Estrutura portada de educta.online/novos-caminhos/<slug>/ (seo-educta-cursos), com as regras do
+// PainelSaúde: sem preço, anúncio depois do box do curso, UTM só no link externo.
+import Layout from '../../layouts/Layout.astro';
+import { temas } from '../../lib/em-foco/dados';
+
+export function getStaticPaths() {
+  return Object.entries(temas).map(([slug, post]) => {
+    const faltando = ['titulo', 'metaTitle', 'metaDescription', 'dataPublicacao', 'dataAtualizacao', 'abertura', 'secoes', 'fontes']
+      .filter((k) => !post?.[k]);
+    if (faltando.length) throw new Error(`[em-foco] temas/${slug}.json sem: ${faltando.join(', ')}`);
+    if (post.slug !== slug) throw new Error(`[em-foco] temas/${slug}.json: slug "${post.slug}" difere do nome do arquivo`);
+    return { params: { tema: slug }, props: { post } };
+  });
+}
+
+const { post } = Astro.props as { post: any };
+const BASE = 'https://painelsaude.com.br';
+const canonical = `${BASE}/em-foco/${post.slug}/`;
+const img = post.imagem ? `/em-foco/img/${post.slug}.webp` : null;
+const dataFmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })
+  .format(new Date(post.dataAtualizacao + 'T12:00:00'));
+const cursoUrl = post.curso
+  ? `${post.curso.url}?utm_source=painelsaude&utm_medium=em-foco&utm_campaign=cvi&utm_content=${post.slug}`
+  : null;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.titulo,
+  description: post.metaDescription,
+  author: { '@type': 'Organization', name: 'Redação PainelSaúde', url: `${BASE}/como-produzimos/` },
+  publisher: { '@type': 'Organization', name: 'PainelSaúde', url: BASE },
+  mainEntityOfPage: canonical,
+  datePublished: post.dataPublicacao,
+  dateModified: post.dataAtualizacao,
+  ...(img ? { image: `${BASE}${img}` } : {}),
+};
+const breadcrumbs = [
+  { name: 'Início', item: `${BASE}/` },
+  { name: 'Em foco', item: `${BASE}/em-foco/` },
+  { name: post.titulo, item: canonical },
+];
+---
+<Layout title={post.metaTitle} description={post.metaDescription} canonical={canonical} image={img ? `${BASE}${img}` : undefined} type="article" breadcrumbs={breadcrumbs}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <article class="cvi">
+    <nav class="cvi-trilha" aria-label="Localização">
+      <a href="/">Início</a> › <a href="/em-foco/">Em foco</a> › <span>{post.titulo}</span>
+    </nav>
+    <h1>{post.titulo}</h1>
+    <p class="cvi-byline">Redação PainelSaúde · atualizado em {dataFmt}</p>
+    {img && (
+      <figure class="cvi-fig">
+        <img src={img} alt={post.imagem.alt} width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" />
+      </figure>
+    )}
+    {post.abertura.map((p: string, i: number) => <p class={i === 0 ? 'cvi-lead' : undefined}>{p}</p>)}
+    {post.secoes.map((s: any) => (
+      <section>
+        <h2>{s.h2}</h2>
+        {s.paragrafos.map((p: string) => <p>{p}</p>)}
+        {s.lista && <ul>{s.lista.map((x: string) => <li>{x}</li>)}</ul>}
+        {s.listaOrdenada && <ol>{s.listaOrdenada.map((x: string) => <li>{x}</li>)}</ol>}
+        {s.paragrafosPos && s.paragrafosPos.map((p: string) => <p>{p}</p>)}
+      </section>
+    ))}
+    {post.curso && (
+      <aside class="cvi-curso">
+        <span class="cvi-curso-kicker">Um dos caminhos</span>
+        <h3>{post.curso.nome}</h3>
+        <p>{post.curso.descricao}</p>
+        <a href={cursoUrl} rel="sponsored noopener" target="_blank" class="cvi-curso-btn">Conhecer o curso</a>
+        <p class="cvi-curso-nota">O PainelSaúde pode receber comissão por matrículas feitas por este link.</p>
+      </aside>
+    )}
+    <div class="zgc-ad-bloco">
+      <span class="zgc-ad-label">Publicidade</span>
+      <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid"
+           data-ad-client="ca-pub-6307491010120109" data-ad-slot="1863988809"></ins>
+      <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    <footer class="cvi-fontes">
+      <h2>Fontes</h2>
+      <ul>{post.fontes.map((f: any) => <li>{f.afirmacao} — <a href={f.url} rel="noopener" target="_blank">{f.url}</a> ({f.data})</li>)}</ul>
+    </footer>
+  </article>
+</Layout>
+
+<style>
+  .cvi { font-size: 1.0625rem; line-height: 1.6; max-width: 68ch; margin: 0 auto; }
+  .cvi-trilha { font-size: 0.85rem; color: #666; margin-bottom: 1.25rem; }
+  .cvi-trilha a { color: #00897B; text-decoration: none; }
+  .cvi h1 { font-size: 1.75rem; line-height: 1.25; color: #111; margin-bottom: 0.5rem; }
+  .cvi-byline { font-size: 0.85rem; color: #555; margin-bottom: 1.5rem; }
+  .cvi-fig img { width: 100%; height: auto; border-radius: 8px; display: block; margin-bottom: 1.5rem; }
+  .cvi p { color: #333; margin-bottom: 0.9rem; }
+  .cvi-lead { font-size: 1.1rem; }
+  .cvi section { margin-bottom: 2rem; }
+  .cvi h2 { font-size: 1.3rem; color: #111; margin-bottom: 0.75rem; line-height: 1.3; }
+  .cvi ul, .cvi ol { padding-left: 1.5rem; margin-bottom: 0.9rem; }
+  .cvi li { margin-bottom: 0.4rem; }
+  .cvi-curso { background: #e8f5f3; border: 1px solid #b2dfdb; border-radius: 10px; padding: 1.5rem; margin: 2rem 0; }
+  .cvi-curso-kicker { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #00695C; }
+  .cvi-curso h3 { font-size: 1.15rem; margin: 0.4rem 0 0.75rem; color: #111; }
+  .cvi-curso-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; background: #00897B; color: #fff; text-decoration: none; font-weight: 600; border-radius: 8px; }
+  .cvi-curso-nota { font-size: 0.75rem !important; color: #888 !important; margin: 0.75rem 0 0 !important; }
+  .cvi-fontes { border-top: 1px solid #e5e7eb; padding-top: 1.5rem; margin-top: 2rem; }
+  .cvi-fontes h2 { font-size: 1rem; }
+  .cvi-fontes ul { list-style: none; padding: 0; }
+  .cvi-fontes li { font-size: 0.8rem; color: #555; word-break: break-all; }
+  @media (max-width: 600px) { .cvi h1 { font-size: 1.45rem; } }
+</style>
