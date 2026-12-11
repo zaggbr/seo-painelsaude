@@ -57,7 +57,7 @@ const breadcrumbs = [
       <p class="ef-intro">Os temas dos vídeos do PainelSaúde: o que diz a regra, como funciona o serviço e por onde começar na profissão.</p>
     </header>
 
-    <section aria-labelledby="ef-videos">
+    <section aria-labelledby="ef-videos" class="ef-videos">
       <h2 id="ef-videos" class="ef-sec">Últimos vídeos</h2>
       <ol class="ef-lista" role="list">
         {cards.map((c) => (
@@ -93,6 +93,7 @@ const breadcrumbs = [
         });
         var s = document.querySelector('[data-so-se-menos-de]');
         if (s && n >= +s.getAttribute('data-so-se-menos-de')) s.remove();
+        if (!n) { var v = document.querySelector('.ef-videos'); if (v) v.remove(); }
         var img = document.querySelector('.ef-lista > li:first-child img');
         if (img) { img.loading = 'eager'; img.setAttribute('fetchpriority', 'high'); }
       })();
@@ -113,6 +114,7 @@ const breadcrumbs = [
   section + section { margin-top: 2.25rem; }
 
   .ef-lista, .ef-grade { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+  .ef-videos:not(:has(li)) { display: none; }
   .ef-lista > li, .ef-grade > li { display: flex; }
   .ef-lista > li > :global(a), .ef-grade > li > :global(a) { flex: 1; }
 
