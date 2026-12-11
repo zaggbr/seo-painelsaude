@@ -49,7 +49,7 @@ const breadcrumbs = [
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <article class="cvi">
     <nav class="cvi-trilha" aria-label="Localização">
-      <a href="/">Início</a> › <a href="/em-foco/">Em foco</a> › <span>{post.titulo}</span>
+      <a href="/">Início</a> › <a href="/em-foco/">Em foco</a>
     </nav>
     <h1>{post.titulo}</h1>
     <p class="cvi-byline">Redação PainelSaúde · atualizado em {dataFmt}</p>
@@ -57,6 +57,13 @@ const breadcrumbs = [
       <figure class="cvi-fig">
         <img src={img} alt={post.imagem.alt} width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" />
       </figure>
+    )}
+    {post.resumo && (
+      <aside class="cvi-resumo" aria-label="Resumo">
+        <p class="cvi-resumo-tit">Em 30 segundos</p>
+        <ul>{post.resumo.map((x: string) => <li>{x}</li>)}</ul>
+        {post.curso && <a href="#caminho" class="cvi-resumo-link">Ver um dos caminhos ↓</a>}
+      </aside>
     )}
     {post.abertura.map((p: string, i: number) => <p class={i === 0 ? 'cvi-lead' : undefined}>{p}</p>)}
     {post.secoes.map((s: any) => (
@@ -69,8 +76,8 @@ const breadcrumbs = [
       </section>
     ))}
     {post.curso && (
-      <aside class="cvi-curso">
-        <span class="cvi-curso-kicker">Um dos caminhos</span>
+      <aside class="cvi-curso" id="caminho">
+        <span class="cvi-curso-kicker">{post.curso.tipo === 'livre' ? 'Um dos caminhos (curso livre)' : 'Um dos caminhos'}</span>
         <h3>{post.curso.nome}</h3>
         <p>{post.curso.descricao}</p>
         <a href={cursoUrl} rel="sponsored noopener" target="_blank" class="cvi-curso-btn">Conhecer o curso</a>
@@ -103,7 +110,12 @@ const breadcrumbs = [
   .cvi h2 { font-size: 1.3rem; color: #111; margin-bottom: 0.75rem; line-height: 1.3; }
   .cvi ul, .cvi ol { padding-left: 1.5rem; margin-bottom: 0.9rem; }
   .cvi li { margin-bottom: 0.4rem; }
-  .cvi-curso { background: #e8f5f3; border: 1px solid #b2dfdb; border-radius: 10px; padding: 1.5rem; margin: 2rem 0; }
+  .cvi-resumo { background: #f6f8f7; border-left: 4px solid #00897B; border-radius: 8px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
+  .cvi-resumo-tit { font-size: 0.75rem !important; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #00695C !important; margin-bottom: 0.5rem !important; }
+  .cvi-resumo ul { margin: 0 0 0.6rem; padding-left: 1.2rem; }
+  .cvi-resumo li { font-size: 0.97rem; margin-bottom: 0.35rem; }
+  .cvi-resumo-link { font-size: 0.9rem; font-weight: 600; color: #00897B; text-decoration: none; }
+  .cvi-curso { scroll-margin-top: 1rem; background: #e8f5f3; border: 1px solid #b2dfdb; border-radius: 10px; padding: 1.5rem; margin: 2rem 0; }
   .cvi-curso-kicker { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #00695C; }
   .cvi-curso h3 { font-size: 1.15rem; margin: 0.4rem 0 0.75rem; color: #111; }
   .cvi-curso-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; background: #00897B; color: #fff; text-decoration: none; font-weight: 600; border-radius: 8px; }
@@ -112,5 +124,5 @@ const breadcrumbs = [
   .cvi-fontes h2 { font-size: 1rem; }
   .cvi-fontes ul { list-style: none; padding: 0; }
   .cvi-fontes li { font-size: 0.8rem; color: #555; word-break: break-all; }
-  @media (max-width: 600px) { .cvi h1 { font-size: 1.45rem; } }
+  @media (max-width: 600px) { .cvi { font-size: 1rem; } .cvi h1 { font-size: 1.4rem; } .cvi h2 { font-size: 1.18rem; } }
 </style>

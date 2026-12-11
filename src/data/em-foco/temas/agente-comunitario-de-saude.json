@@ -1,0 +1,99 @@
+{
+  "titulo": "Agente comunitário de saúde: como se chega lá, da seleção da prefeitura ao trabalho casa a casa",
+  "slug": "agente-comunitario-de-saude",
+  "metaTitle": "Agente comunitário de saúde: requisitos e como entrar",
+  "metaDescription": "Quem escolhe o ACS é a prefeitura, por seleção pública. Veja os requisitos da Lei 11.350/2006, o que o agente faz e onde entra o curso técnico.",
+  "dataPublicacao": "2026-12-11",
+  "dataAtualizacao": "2026-12-11",
+  "resumo": [
+    "Quem contrata é o município, por processo seletivo público.",
+    "Requisitos: morar na área desde o edital, ensino médio e curso de formação inicial de 40 horas.",
+    "O curso técnico não substitui a seleção, mas a lei reserva algumas atividades a quem o concluiu."
+  ],
+  "abertura": [
+    "Toda rua atendida por uma equipe de Saúde da Família tem alguém que conhece as famílias pelo nome.",
+    "É o agente comunitário de saúde, o ACS: a pessoa que bate na porta, pergunta como vai a casa e leva o recado de volta para a unidade de saúde.",
+    "O caminho até essa função não passa por conselho de classe nem por faculdade. Passa pela prefeitura.",
+    "A Lei 11.350/2006 diz quem pode ser ACS, como é a seleção e o que o agente faz no dia a dia."
+  ],
+  "secoes": [
+    {
+      "h2": "O que faz o agente comunitário de saúde?",
+      "paragrafos": [
+        "Pela lei, o ACS trabalha com prevenção de doenças e promoção da saúde, em ações na casa das pessoas ou na comunidade, seguindo as diretrizes do SUS e sob supervisão do gestor público.",
+        "A atividade principal é a visita domiciliar de rotina, casa a casa. No dia a dia, isso inclui:"
+      ],
+      "lista": [
+        "Visitar as famílias da sua área e registrar as visitas",
+        "Identificar pessoas com sinais de doença e encaminhar à unidade de saúde",
+        "Acompanhar grupos como gestantes, crianças e idosos",
+        "Mobilizar a comunidade para ações de saúde",
+        "Acompanhar condicionalidades de programas sociais, em parceria com o Cras"
+      ]
+    },
+    {
+      "h2": "Quem escolhe o ACS?",
+      "paragrafos": [
+        "A contratação é feita pelo município (ou pelo estado, conforme o caso) e precisa ser precedida de processo seletivo público, de provas ou de provas e títulos (art. 9º da Lei 11.350/2006).",
+        "Ou seja: não existe vaga de ACS sem edital. Quem quer seguir esse caminho precisa acompanhar os editais da prefeitura da cidade onde mora."
+      ]
+    },
+    {
+      "h2": "Quais são os requisitos?",
+      "paragrafos": [
+        "O art. 6º da Lei 11.350/2006 lista três requisitos:"
+      ],
+      "listaOrdenada": [
+        "Morar na área da comunidade onde vai atuar, desde a data de publicação do edital",
+        "Concluir, com aproveitamento, um curso de formação inicial de no mínimo 40 horas",
+        "Ter concluído o ensino médio"
+      ],
+      "paragrafosPos": [
+        "Se nenhum candidato inscrito tiver ensino médio, a lei permite contratar quem tem ensino fundamental, com prazo de até três anos para concluir o ensino médio.",
+        "A área de atuação é definida pelo município, e o ACS não pode atuar fora dela."
+      ]
+    },
+    {
+      "h2": "Onde entra o curso técnico?",
+      "paragrafos": [
+        "O curso técnico em agente comunitário de saúde não é requisito para a seleção. Mas a lei dá a ele um papel: algumas atividades só podem ser feitas pelo ACS que concluiu o curso técnico, sempre com a supervisão de um profissional de nível superior da equipe.",
+        "Entre elas estão a aferição de pressão arterial, glicemia capilar e temperatura, em caráter excepcional, a orientação sobre o uso de medicação e a verificação de peso e medidas (art. 3º, § 4º).",
+        "A lei também prevê que os cursos técnicos de ACS podem ser presenciais ou semipresenciais e seguem as diretrizes do Conselho Nacional de Educação (art. 5º, § 3º)."
+      ]
+    },
+    {
+      "h2": "Quanto ganha um ACS?",
+      "paragrafos": [
+        "Desde a Emenda Constitucional 120/2022, o vencimento do agente comunitário de saúde não pode ser inferior a dois salários mínimos, com recursos repassados pela União (art. 198, § 9º, da Constituição).",
+        "A jornada de referência do piso é de 40 horas semanais. A Constituição também prevê adicional de insalubridade e aposentadoria especial para a função. Gratificações e auxílios variam conforme o município."
+      ]
+    },
+    {
+      "h2": "É para você?",
+      "paragrafos": [
+        "É um trabalho de rua e de conversa. Combina com quem gosta de gente, conhece o próprio bairro e não se incomoda em caminhar e repetir visitas.",
+        "Também exige paciência com a burocracia do serviço público: registro de visitas, metas da equipe e a espera pelo edital, que não tem data fixa.",
+        "Se o seu plano depende de uma vaga num bairro específico, comece pelo básico: confirme que mora na área atendida e acompanhe o diário oficial do município."
+      ]
+    },
+    {
+      "h2": "O primeiro passo",
+      "paragrafos": [
+        "Quem trabalha como ACS costuma dizer que a profissão começa antes da contratação, quando a pessoa já é aquela a quem os vizinhos recorrem.",
+        "O resto é formal: ensino médio, morar na área, passar na seleção e fazer a formação inicial. O curso técnico pode vir antes ou depois, como preparação e para ampliar o que o agente pode fazer na equipe."
+      ]
+    }
+  ],
+  "curso": {
+    "nome": "Técnico em Agente Comunitário de Saúde",
+    "url": "https://educta.com.br/curso/ce9049fd-c374-41dd-a132-404a418afed3",
+    "descricao": "Curso técnico a distância da área de saúde comunitária. Ajuda a se preparar para a função, mas a vaga de ACS só vem pela seleção pública da prefeitura.",
+    "tipo": "tecnico"
+  },
+  "fontes": [
+    { "afirmacao": "Lei 11.350/2006, art. 3º: atribuições do ACS; § 4º: atividades que exigem curso técnico concluído", "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11350.htm", "data": "2026-12-11" },
+    { "afirmacao": "Lei 11.350/2006, art. 6º: requisitos (residência desde o edital, formação inicial de 40 horas, ensino médio)", "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11350.htm", "data": "2026-12-11" },
+    { "afirmacao": "Lei 11.350/2006, art. 9º: contratação precedida de processo seletivo público", "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11350.htm", "data": "2026-12-11" },
+    { "afirmacao": "EC 120/2022, art. 198, § 9º: vencimento do ACS não inferior a dois salários mínimos", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc120.htm", "data": "2026-12-11" }
+  ]
+}

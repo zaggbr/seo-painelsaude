@@ -1,0 +1,90 @@
+{
+  "titulo": "Atendente de farmácia não é técnico nem farmacêutico: quem faz o quê no balcão e por onde começar",
+  "slug": "atendente-de-farmacia",
+  "metaTitle": "Atendente de farmácia: o que faz e como começar na área",
+  "metaDescription": "Atendente, técnico e farmacêutico têm papéis diferentes na farmácia. Veja o que a lei diz, quem precisa de conselho e por onde começar no balcão.",
+  "dataPublicacao": "2026-12-11",
+  "dataAtualizacao": "2026-12-11",
+  "resumo": [
+    "Toda farmácia precisa de farmacêutico presente durante todo o horário de funcionamento.",
+    "Atendente e técnico não se inscrevem no conselho de farmácia; só o farmacêutico.",
+    "O atendente cuida do atendimento e da loja, sob responsabilidade do farmacêutico."
+  ],
+  "abertura": [
+    "Quem entra numa farmácia costuma chamar de farmacêutico qualquer pessoa atrás do balcão.",
+    "Na prática, ali trabalham pelo menos três funções diferentes, com responsabilidades diferentes.",
+    "O atendente de farmácia é, muitas vezes, a porta de entrada nesse balcão. Não exige faculdade nem registro em conselho.",
+    "Saber onde termina o papel do atendente e começa o do farmacêutico é o primeiro passo para quem quer trabalhar na área."
+  ],
+  "secoes": [
+    {
+      "h2": "Quem faz o quê na farmácia?",
+      "paragrafos": [
+        "A Lei 13.021/2014 define a farmácia como estabelecimento de saúde e exige a presença de farmacêutico durante todo o horário de funcionamento. Ele é o responsável técnico.",
+        "As três funções que você encontra no balcão:"
+      ],
+      "lista": [
+        "Farmacêutico: formado em Farmácia, inscrito no Conselho Regional de Farmácia (CRF), responsável técnico pelo estabelecimento",
+        "Técnico em farmácia: formação técnica de nível médio, trabalha sob responsabilidade do farmacêutico",
+        "Atendente (ou balconista): atende o público, organiza produtos e apoia a rotina da loja, também sob responsabilidade do farmacêutico"
+      ]
+    },
+    {
+      "h2": "Atendente precisa de registro no conselho?",
+      "paragrafos": [
+        "Não. A inscrição no Conselho Regional de Farmácia (CRF) é do farmacêutico. Segundo o Conselho Federal de Farmácia (CFF), nem o técnico em farmácia é inscrito nos CRFs.",
+        "Isso significa que o atendente não pode assumir o papel do farmacêutico: dúvidas sobre remédio, dose ou interação devem ir para o farmacêutico."
+      ]
+    },
+    {
+      "h2": "O que faz o atendente no dia a dia?",
+      "paragrafos": [
+        "O trabalho é de atendimento e organização. Costuma incluir:"
+      ],
+      "lista": [
+        "Receber o cliente e localizar produtos",
+        "Organizar prateleiras, exposição e estoque",
+        "Conferir validade e condições de armazenamento",
+        "Encaminhar ao farmacêutico pedidos que envolvem receita ou orientação sobre medicamento",
+        "Operar o caixa, conforme a loja"
+      ]
+    },
+    {
+      "h2": "Como começar na área?",
+      "paragrafos": [
+        "Não há uma lei que exija curso específico para ser atendente de farmácia. O caminho mais comum:"
+      ],
+      "listaOrdenada": [
+        "Conhecer as regras básicas do balcão: quem pode orientar sobre medicamento, o que é receita e o que é medicamento de venda livre",
+        "Fazer um curso livre de atendimento em farmácia para chegar à entrevista sabendo a rotina",
+        "Procurar vagas de balconista ou atendente em farmácias e drogarias da sua região",
+        "Se quiser ir além, avaliar o curso técnico em farmácia ou a graduação em Farmácia"
+      ]
+    },
+    {
+      "h2": "E depois do balcão?",
+      "paragrafos": [
+        "Quem começa como atendente pode seguir para o técnico em farmácia, que aprofunda medicamentos, estoque e rotina técnica, ainda sob responsabilidade do farmacêutico.",
+        "Para ser o responsável técnico pela farmácia, o caminho é a graduação em Farmácia e a inscrição no CRF. Não existe atalho para esse papel."
+      ]
+    },
+    {
+      "h2": "É para você?",
+      "paragrafos": [
+        "Combina com quem gosta de atender, tem atenção a detalhe e não se incomoda em ficar em pé, em turnos que podem incluir fim de semana.",
+        "Também exige saber dizer \"vou chamar o farmacêutico\" na hora certa. Essa é uma das partes mais importantes do trabalho."
+      ]
+    }
+  ],
+  "curso": {
+    "nome": "Atendente de Farmácia",
+    "url": "https://educta.com.br/curso/b07b5d4d-1952-4026-9931-d3bf48375e7e",
+    "descricao": "Curso livre a distância sobre a rotina do balcão: equipe da farmácia, atendimento, armazenamento, descarte e apresentação da receita. Não substitui o técnico em farmácia nem o farmacêutico.",
+    "tipo": "livre"
+  },
+  "fontes": [
+    { "afirmacao": "Lei 13.021/2014, arts. 5º e 6º, I: farmacêutico presente durante todo o horário de funcionamento", "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13021.htm", "data": "2026-12-10" },
+    { "afirmacao": "CFF, perguntas frequentes: técnicos em farmácia não são inscritos nos CRFs", "url": "https://site.cff.org.br/fale-com-cff", "data": "2026-12-10" },
+    { "afirmacao": "Lei 13.021/2014, art. 3º: farmácia como unidade de prestação de assistência farmacêutica e saúde", "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13021.htm", "data": "2026-12-10" }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "titulo": "Técnico em farmácia: o que ele confere no balcão e como é o caminho até essa função",
+  "slug": "tecnico-em-farmacia",
+  "metaTitle": "Técnico em farmácia: o que faz, registro e como se formar",
+  "metaDescription": "O técnico em farmácia trabalha sob responsabilidade do farmacêutico e não se inscreve no CRF. Veja o que ele faz no balcão e como chegar lá.",
+  "dataPublicacao": "2026-12-11",
+  "dataAtualizacao": "2026-12-11",
+  "resumo": [
+    "Formação técnica de nível médio, sem inscrição no conselho de farmácia.",
+    "Trabalha junto do farmacêutico, que precisa estar presente durante todo o horário.",
+    "Confere receita, documento e validade, por exemplo na retirada do Farmácia Popular."
+  ],
+  "abertura": [
+    "Antes de um medicamento sair do balcão, alguém confere a receita, o documento e a validade.",
+    "Muitas vezes, essa pessoa é o técnico em farmácia.",
+    "É uma formação de nível médio, que não exige faculdade nem registro no conselho de farmácia.",
+    "Mas tem um limite claro: o técnico trabalha sob a responsabilidade do farmacêutico, que precisa estar na farmácia durante todo o horário de funcionamento."
+  ],
+  "secoes": [
+    {
+      "h2": "O que faz o técnico em farmácia?",
+      "paragrafos": [
+        "O técnico apoia a rotina técnica da farmácia, de drogarias a hospitais. O trabalho pode incluir:"
+      ],
+      "lista": [
+        "Conferir receitas e documentos antes da entrega do medicamento",
+        "Controlar estoque, validade e armazenamento",
+        "Organizar a área de medicamentos e o registro de saídas",
+        "Apoiar o farmacêutico no atendimento e nos procedimentos internos"
+      ]
+    },
+    {
+      "h2": "O que ele confere no balcão?",
+      "paragrafos": [
+        "Um exemplo prático é o Farmácia Popular. Segundo o Ministério da Saúde, para retirar um item do programa é preciso apresentar documento com foto e CPF e uma receita dentro da validade, do SUS ou particular.",
+        "A receita precisa trazer dados como o registro do profissional (CRM), a assinatura, a data e o nome do paciente. É esse tipo de conferência que passa pelo balcão."
+      ]
+    },
+    {
+      "h2": "Técnico em farmácia tem registro no CRF?",
+      "paragrafos": [
+        "Não. Segundo o Conselho Federal de Farmácia, técnicos em farmácia não são inscritos nos Conselhos Regionais de Farmácia. Só o farmacêutico é.",
+        "Por isso o técnico não substitui o farmacêutico: pela Lei 13.021/2014, a farmácia precisa ter farmacêutico presente durante todo o horário de funcionamento."
+      ]
+    },
+    {
+      "h2": "Como se tornar técnico em farmácia?",
+      "paragrafos": [
+        "O caminho tem poucos passos:"
+      ],
+      "listaOrdenada": [
+        "Concluir o ensino médio (ou cursá-lo junto, conforme a escola)",
+        "Fazer um curso técnico em farmácia em instituição autorizada a oferecer cursos técnicos",
+        "Receber o diploma de técnico de nível médio",
+        "Procurar vagas em farmácias, drogarias, hospitais e distribuidoras"
+      ],
+      "paragrafosPos": [
+        "O diploma comprova a formação, mas não garante vaga. A contratação depende de cada empregador."
+      ]
+    },
+    {
+      "h2": "Técnico, atendente ou farmacêutico?",
+      "paragrafos": [
+        "O atendente cuida do atendimento e da loja e não precisa de formação técnica. O técnico tem formação de nível médio na área e apoia a rotina técnica. O farmacêutico é formado em Farmácia, inscrito no CRF e responsável técnico pela farmácia.",
+        "Quem quer chegar à responsabilidade técnica precisa da graduação. O curso técnico é um passo intermediário, útil para quem quer trabalhar logo na área."
+      ]
+    },
+    {
+      "h2": "É para você?",
+      "paragrafos": [
+        "Combina com quem tem atenção a detalhe, gosta de rotina organizada e se sente bem atendendo o público.",
+        "Também exige respeitar limites: dúvida sobre remédio, dose ou interação vai para o farmacêutico. Saber disso faz parte do trabalho."
+      ]
+    }
+  ],
+  "curso": {
+    "nome": "Técnico em Farmácia",
+    "url": "https://educta.com.br/curso/db64d91f-cc6b-494f-9f8f-7dd485fd30c2",
+    "descricao": "Curso técnico a distância, com carga horária de 1.600 horas incluindo TCC, segundo a página do curso. Cobre farmacologia, atenção farmacêutica, legislação e saúde coletiva.",
+    "tipo": "tecnico"
+  },
+  "fontes": [
+    { "afirmacao": "CFF, perguntas frequentes: técnicos em farmácia não são inscritos nos CRFs", "url": "https://site.cff.org.br/fale-com-cff", "data": "2026-12-10" },
+    { "afirmacao": "Lei 13.021/2014, arts. 5º e 6º, I: farmacêutico presente durante todo o horário de funcionamento", "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13021.htm", "data": "2026-12-10" },
+    { "afirmacao": "Ministério da Saúde, Farmácia Popular: documento com foto, CPF e receita válida para a retirada", "url": "https://www.gov.br/saude/pt-br/assuntos/saude-com-ciencia/noticias/2025/junho/farmacia-popular-tire-suas-duvidas-sobre-o-programa", "data": "2026-12-10" }
+  ]
+}
