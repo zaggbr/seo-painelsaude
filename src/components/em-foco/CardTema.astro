@@ -9,11 +9,12 @@ export interface Props {
   titulo: string;
   resumo: string;
   cor?: string;
-  selo?: string;          // ex.: "Novo", "Profissão"
+  selo?: string;          // ex.: "Profissão"
+  novo?: boolean;         // selo "Novo" (o CSS do hub mostra só no 1º card visível)
   data?: string;          // AAAA-MM-DD
   prioridade?: boolean;   // LCP: só o primeiro card da página
 }
-const { id, href, externo = false, imagem, titulo, resumo, cor = '#00897B', selo, data, prioridade = false } = Astro.props;
+const { id, href, externo = false, imagem, titulo, resumo, cor = '#00897B', selo, novo = false, data, prioridade = false } = Astro.props;
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const rotulo = data ? `${Number(data.slice(8, 10))} ${MESES[Number(data.slice(5, 7)) - 1]}` : null;
 const dominio = externo ? new URL(href).hostname.replace(/^www\./, '') : null;
@@ -31,8 +32,9 @@ const dominio = externo ? new URL(href).hostname.replace(/^www\./, '') : null;
     />
   </span>
   <span class="ef-corpo">
-    {(selo || rotulo) && (
+    {(selo || novo || rotulo) && (
       <span class="ef-meta">
+        {novo && <span class="ef-selo ef-novo">Novo</span>}
         {selo && <span class="ef-selo">{selo}</span>}
         {rotulo && <time datetime={data}>{rotulo}</time>}
       </span>

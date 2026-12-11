@@ -1,14 +1,27 @@
 ---
 // Hub "link na bio" dos vídeos do PainelSaúde: painelsaude.com.br/em-foco/
-// Mobile-first, no modelo de educta.online/novos-caminhos/: cards de largura total, imagem em cima.
-// Ordem: vídeos da semana (mais novo primeiro) → profissões e guias (permanentes) → semanas anteriores.
-// Sem anúncio no meio dos cards: o único slot é o do rodapé do Layout.
+// Mobile-first, no modelo de educta.online/novos-caminhos/.
+//
+// Cumulativo: uma lista única, mais novo primeiro. Cada <li> leva data-de (e data-ate, se o vídeo
+// foi reagendado) em milissegundos. O worker.js remove os cards fora do horário; o script inline
+// abaixo faz o mesmo no navegador, como reserva (ex.: prévia em pages.dev).
+// Camadas por posição (CSS nth-child, contadas depois do filtro): 1–7 com imagem, 8–14 sem imagem,
+// 15–28 só o título, 29+ escondido.
+// "Profissões e guias" aparece só enquanto há menos de LIMITE_TEMAS cards visíveis (data-so-se-menos-de).
+// Sem anúncio entre os cards: o único slot é o do rodapé do Layout.
 import Layout from '../../layouts/Layout.astro';
 import CardTema from '../../components/em-foco/CardTema.astro';
-import { carregarCiclos, cardsTemas, rotuloPeriodo } from '../../lib/em-foco/dados';
+import { cardsHub, cardsTemas, LIMITE_CARDS } from '../../lib/em-foco/dados';
 
-const ciclos = carregarCiclos();
-const [ativo, ...anteriores] = ciclos;
+const LIMITE_TEMAS = 7; // mudar aqui (e só aqui) para manter ou tirar a seção de profissões antes
+
+// Cards futuros entram todos; dos que já entraram no build, bastam os LIMITE_CARDS mais novos
+// (os mais antigos só descem, nunca voltam à faixa visível).
+const agoraBuild = Date.now();
+const todos = cardsHub();
+const futuros = todos.filter((c) => c.de > agoraBuild);
+const passados = todos.filter((c) => c.de <= agoraBuild && !(c.ate && c.ate <= agoraBuild)).slice(0, LIMITE_CARDS);
+const cards = [...futuros, ...passados];
 const temasCards = cardsTemas();
 
 const BASE = 'https://painelsaude.com.br';
@@ -16,10 +29,6 @@ const canonical = `${BASE}/em-foco/`;
 const titulo = 'Em foco: os temas dos vídeos do PainelSaúde';
 const descricao = 'Viu um vídeo do PainelSaúde? Aqui estão os temas, do mais novo para o mais antigo, com o guia completo de cada um: SUS, Farmácia Popular e profissões da saúde.';
 
-const lista = [
-  ...(ativo?.itens ?? []).map((it) => ({ name: it.chamada, url: it.externo ? `${canonical}#${it.ancora}` : new URL(it.href, BASE).toString() })),
-  ...temasCards.map((t) => ({ name: t.titulo, url: `${canonical}${t.slug}/` })),
-];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -30,19 +39,15 @@ const jsonLd = {
   isPartOf: { '@type': 'WebSite', name: 'PainelSaúde', url: BASE },
   mainEntity: {
     '@type': 'ItemList',
-    numberOfItems: lista.length,
-    itemListElement: lista.map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
+    itemListElement: temasCards.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.titulo, url: `${canonical}${t.slug}/` })),
   },
 };
 const breadcrumbs = [
   { name: 'Início', item: `${BASE}/` },
   { name: 'Em foco', item: canonical },
 ];
-const primeiraImagem = ativo?.itens[0]?.imagem ?? temasCards[0]?.imagem;
-let primeiro = true;
-const prio = () => { const p = primeiro; primeiro = false; return p; };
 ---
-<Layout title={titulo} description={descricao} canonical={canonical} image={primeiraImagem ? `${BASE}${primeiraImagem}` : undefined} breadcrumbs={breadcrumbs}>
+<Layout title={titulo} description={descricao} canonical={canonical} image={passados[0] ? `${BASE}${passados[0].imagem}` : undefined} breadcrumbs={breadcrumbs}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <div class="ef-hub">
@@ -52,47 +57,46 @@ const prio = () => { const p = primeiro; primeiro = false; return p; };
       <p class="ef-intro">Os temas dos vídeos do PainelSaúde: o que diz a regra, como funciona o serviço e por onde começar na profissão.</p>
     </header>
 
-    {ativo && (
-      <section aria-labelledby="ef-semana">
-        <h2 id="ef-semana" class="ef-sec">Vídeos desta semana</h2>
-        <ul class="ef-grade" role="list">
-          {ativo.itens.map((it, i) => (
-            <li>
-              <CardTema id={it.ancora} href={it.href} externo={it.externo} imagem={it.imagem} titulo={it.chamada}
-                resumo={it.resumo} data={it.data} selo={i === 0 ? 'Novo' : undefined} cor="#00897B" prioridade={prio()} />
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
+    <section aria-labelledby="ef-videos">
+      <h2 id="ef-videos" class="ef-sec">Últimos vídeos</h2>
+      <ol class="ef-lista" role="list">
+        {cards.map((c) => (
+          <li data-de={c.de} data-ate={c.ate}>
+            <CardTema id={c.ancora} href={c.href} externo={c.externo} imagem={c.imagem} titulo={c.chamada}
+              resumo={c.resumo} data={c.data} novo cor="#00897B" />
+          </li>
+        ))}
+      </ol>
+    </section>
 
     {temasCards.length > 0 && (
-      <section aria-labelledby="ef-temas">
+      <section aria-labelledby="ef-temas" id="ef-temas-sec" data-so-se-menos-de={LIMITE_TEMAS}>
         <h2 id="ef-temas" class="ef-sec">Profissões e guias</h2>
         <ul class="ef-grade" role="list">
           {temasCards.map((t) => (
             <li>
               <CardTema id={`tema-${t.slug}`} href={`/em-foco/${t.slug}/`} imagem={t.imagem} titulo={t.titulo}
-                resumo={t.resumo} selo={t.tipo} cor="#1565c0" prioridade={prio()} />
+                resumo={t.resumo} selo={t.tipo} cor="#1565c0" />
             </li>
           ))}
         </ul>
       </section>
     )}
 
-    {anteriores.map((c) => (
-      <section>
-        <h2 class="ef-sec">{c.titulo} <span>· {rotuloPeriodo(c.inicio, c.fim)}</span></h2>
-        <ul class="ef-grade" role="list">
-          {c.itens.map((it) => (
-            <li>
-              <CardTema id={it.ancora} href={it.href} externo={it.externo} imagem={it.imagem} titulo={it.chamada}
-                resumo={it.resumo} data={it.data} cor="#607d8b" />
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
+    <!-- Reserva no navegador: mesmo filtro do worker.js (sem efeito quando o Worker já filtrou) -->
+    <script is:inline>
+      (function () {
+        var agora = Date.now(), n = 0;
+        document.querySelectorAll('.ef-lista > li[data-de]').forEach(function (li) {
+          var de = +li.getAttribute('data-de'), ate = +(li.getAttribute('data-ate') || Infinity);
+          if (de > agora || agora >= ate) li.remove(); else n++;
+        });
+        var s = document.querySelector('[data-so-se-menos-de]');
+        if (s && n >= +s.getAttribute('data-so-se-menos-de')) s.remove();
+        var img = document.querySelector('.ef-lista > li:first-child img');
+        if (img) { img.loading = 'eager'; img.setAttribute('fetchpriority', 'high'); }
+      })();
+    </script>
 
     <p class="ef-aviso">Conteúdo informativo, com base em fontes oficiais. Não substitui consulta com um profissional de saúde.</p>
   </div>
@@ -106,17 +110,37 @@ const prio = () => { const p = primeiro; primeiro = false; return p; };
   .ef-intro { color: #555; font-size: 1rem; line-height: 1.6; max-width: 55ch; }
 
   .ef-sec { font-size: 1.15rem; font-weight: 800; color: #222; margin: 0 0 0.9rem; }
-  .ef-sec span { font-weight: 400; font-size: 0.85rem; color: #888; }
   section + section { margin-top: 2.25rem; }
 
-  .ef-grade { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
-  .ef-grade > li { display: flex; }
-  .ef-grade > li > :global(a) { flex: 1; }
+  .ef-lista, .ef-grade { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+  .ef-lista > li, .ef-grade > li { display: flex; }
+  .ef-lista > li > :global(a), .ef-grade > li > :global(a) { flex: 1; }
+
+  /* "Novo" só no primeiro card visível */
+  .ef-lista :global(.ef-novo) { display: none; }
+  .ef-lista > li:first-child :global(.ef-novo) { display: inline-block; }
+
+  /* Camada 2 (8º ao 14º): destaque sem imagem */
+  .ef-lista > li:nth-child(n+8) :global(.ef-img) { display: none; }
+
+  /* Camada 3 (15º ao 28º): só a linha do título */
+  .ef-lista > li:nth-child(n+15) { grid-column: 1 / -1; }
+  .ef-lista > li:nth-child(n+15) :global(.ef-card) { border-top: 0; border-left: 4px solid #cfd8dc; box-shadow: none; border-radius: 6px; background: #fafafa; }
+  .ef-lista > li:nth-child(n+15) :global(.ef-corpo) { padding: 0.6rem 0.85rem; flex-direction: row; align-items: baseline; gap: 0.6rem; }
+  .ef-lista > li:nth-child(n+15) :global(.ef-resumo),
+  .ef-lista > li:nth-child(n+15) :global(.ef-cta),
+  .ef-lista > li:nth-child(n+15) :global(.ef-selo) { display: none; }
+  .ef-lista > li:nth-child(n+15) :global(.ef-meta) { flex-shrink: 0; }
+  .ef-lista > li:nth-child(n+15) :global(.ef-titulo) { font-size: 0.95rem; font-weight: 600; }
+  .ef-lista > li:nth-child(n+15) + li:nth-child(n+16) { margin-top: -0.75rem; }
+
+  /* Além de 28: fora da página */
+  .ef-lista > li:nth-child(n+29) { display: none; }
 
   .ef-aviso { margin-top: 2rem; font-size: 0.8rem; color: #888; text-align: center; }
 
   @media (min-width: 768px) {
-    .ef-grade { grid-template-columns: 1fr 1fr; }
+    .ef-lista, .ef-grade { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 390px) {
     .ef-cab h1 { font-size: 1.6rem; }

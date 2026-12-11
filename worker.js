@@ -1,4 +1,32 @@
 // worker.js — seo-painelsaude-proxy (catch-all)
+
+// Hub /em-foco/: tira os cards cujo horário de entrada ainda não chegou (data-de, em ms) ou que
+// já saíram (data-ate, reagendamento), e a seção marcada com data-so-se-menos-de quando já há
+// cards visíveis suficientes. As camadas 7/7/14 são CSS por posição, então se ajustam sozinhas.
+function filtrarHub(response) {
+  const agora = Date.now();
+  let visiveis = 0;
+  const filtrada = new HTMLRewriter()
+    .on("ol.ef-lista > li[data-de]", {
+      element(el) {
+        const de = Number(el.getAttribute("data-de"));
+        const ate = el.getAttribute("data-ate") ? Number(el.getAttribute("data-ate")) : Infinity;
+        if (de > agora || agora >= ate) el.remove();
+        else visiveis++;
+      },
+    })
+    .on("[data-so-se-menos-de]", {
+      element(el) {
+        if (visiveis >= Number(el.getAttribute("data-so-se-menos-de"))) el.remove();
+      },
+    })
+    .transform(response);
+  const headers = new Headers(filtrada.headers);
+  headers.set("Cache-Control", "public, max-age=60"); // o conteúdo muda com o relógio
+  headers.delete("ETag");
+  return new Response(filtrada.body, { status: filtrada.status, headers });
+}
+
 var worker_default = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -18,11 +46,16 @@ var worker_default = {
         path.startsWith("/sitemap-simuladores") ||
         path.startsWith("/sitemap-responde") ||
         path.startsWith("/sitemap-index")) {
-      const targetURL = `https://seo-painelsaude.pages.dev${path}${url.search}`;
+      const origem = (env && env.PAGES_ORIGIN) || "https://seo-painelsaude.pages.dev"; // PAGES_ORIGIN só para teste local
+      const targetURL = `${origem}${path}${url.search}`;
       const response = await fetch(targetURL, {
         method: request.method,
         headers: request.headers
       });
+      if ((path === "/em-foco/" || path === "/em-foco") && response.ok &&
+          (response.headers.get("content-type") || "").includes("text/html")) {
+        return filtrarHub(response);
+      }
       return new Response(response.body, {
         status: response.status,
         headers: response.headers

@@ -11,7 +11,8 @@
       "resumo": "São 41 itens gratuitos desde fevereiro de 2025, incluindo fralda geriátrica (60 anos ou mais ou pessoa com deficiência, com receita, laudo ou atestado). Absorvente sai pelo Dignidade Menstrual, para quem está no CadÚnico.",
       "tema": "farmacia-popular",
       "destinoProvisorio": "https://meu.painelsaude.com.br/glossario/farmacia-popular/",
-      "imagem": "/em-foco/img/ps-w51-1-farmacia-popular-fralda.webp"
+      "imagem": "/em-foco/img/ps-w51-1-farmacia-popular-fralda.webp",
+      "publica": "2026-12-11T11:30:00-03:00"
     },
     {
       "id": "ps-w51-2-tecnico-em-farmacia-balcao",
@@ -22,7 +23,8 @@
       "resumo": "No Farmácia Popular, a conferência passa pela receita (CRM, assinatura, data, nome do paciente), pelo documento com CPF e pela validade.",
       "tema": "tecnico-em-farmacia",
       "destinoProvisorio": "https://educta.com.br/curso/db64d91f-cc6b-494f-9f8f-7dd485fd30c2",
-      "imagem": "/em-foco/img/ps-w51-2-tecnico-em-farmacia-balcao.webp"
+      "imagem": "/em-foco/img/ps-w51-2-tecnico-em-farmacia-balcao.webp",
+      "publica": "2026-12-12T11:30:00-03:00"
     },
     {
       "id": "ps-w51-3-farmacia-popular-o-que-levar",
@@ -33,7 +35,8 @@
       "resumo": "Não precisa de cadastro: leve documento com foto, CPF e receita dentro da validade, do SUS ou particular.",
       "tema": "farmacia-popular",
       "destinoProvisorio": "https://meu.painelsaude.com.br/sus/medicamento-gratuito-sus-lista/",
-      "imagem": "/em-foco/img/ps-w51-3-farmacia-popular-o-que-levar.webp"
+      "imagem": "/em-foco/img/ps-w51-3-farmacia-popular-o-que-levar.webp",
+      "publica": "2026-12-13T11:30:00-03:00"
     },
     {
       "id": "ps-w51-4-agente-comunitario-de-saude",
@@ -44,7 +47,8 @@
       "resumo": "Quem escolhe o ACS é o município, por seleção pública. Requisitos: morar na área desde o edital, ensino médio e formação inicial.",
       "tema": "agente-comunitario-de-saude",
       "destinoProvisorio": "https://educta.com.br/curso/ce9049fd-c374-41dd-a132-404a418afed3",
-      "imagem": "/em-foco/img/ps-w51-4-agente-comunitario-de-saude.webp"
+      "imagem": "/em-foco/img/ps-w51-4-agente-comunitario-de-saude.webp",
+      "publica": "2026-12-14T11:30:00-03:00"
     },
     {
       "id": "ps-w51-5-saude-publica-sus-plano",
@@ -55,7 +59,8 @@
       "resumo": "A saúde é direito de todos e o acesso ao SUS é universal, com ou sem plano.",
       "tema": "sus",
       "destinoProvisorio": "https://meu.painelsaude.com.br/sus/sus-o-que-cobre/",
-      "imagem": "/em-foco/img/ps-w51-5-saude-publica-sus-plano.webp"
+      "imagem": "/em-foco/img/ps-w51-5-saude-publica-sus-plano.webp",
+      "publica": "2026-12-15T11:30:00-03:00"
     },
     {
       "id": "ps-w51-6-atendente-de-farmacia-nao-e-tecnico",
@@ -66,7 +71,8 @@
       "resumo": "Farmacêutico, técnico e atendente são funções diferentes. O farmacêutico precisa estar presente em todo o horário e é o único inscrito no conselho de farmácia.",
       "tema": "atendente-de-farmacia",
       "destinoProvisorio": "https://educta.com.br/curso/b07b5d4d-1952-4026-9931-d3bf48375e7e",
-      "imagem": "/em-foco/img/ps-w51-6-atendente-de-farmacia-nao-e-tecnico.webp"
+      "imagem": "/em-foco/img/ps-w51-6-atendente-de-farmacia-nao-e-tecnico.webp",
+      "publica": "2026-12-16T11:30:00-03:00"
     },
     {
       "id": "ps-w51-7-farmacia-popular-cobranca",
@@ -77,7 +83,8 @@
       "resumo": "Os itens do Farmácia Popular são gratuitos desde fevereiro de 2025: zero real, sem taxa. O Ministério da Saúde orienta rejeitar cobranças.",
       "tema": "farmacia-popular",
       "destinoProvisorio": "https://meu.painelsaude.com.br/glossario/farmacia-popular/",
-      "imagem": "/em-foco/img/ps-w51-7-farmacia-popular-cobranca.webp"
+      "imagem": "/em-foco/img/ps-w51-7-farmacia-popular-cobranca.webp",
+      "publica": "2026-12-17T11:30:00-03:00"
     }
   ]
 }

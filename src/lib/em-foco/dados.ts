@@ -5,8 +5,12 @@
 // src/data/em-foco/temas/<slug>.json → página filha /em-foco/<slug>/ (CVI de profissão
 //   ou guia de serviço, T1). Enquanto o tema não tem página, o card usa destinoProvisorio.
 //
-// Itens com data futura ficam fora do build (o vídeo ainda não saiu). Por isso o site
-// precisa de um rebuild diário (deploy hook). Para revisar tudo: EMFOCO_TODOS=1.
+// Hub cumulativo: o build inclui TODOS os cards agendados. Cada card leva no HTML o horário
+// em que entra (data-de = `publica`, post no Multipost − 30 min, gravado pelo /agendar).
+// O worker.js tira os cards cujo horário não chegou (e um script no navegador faz o mesmo,
+// como reserva). Camadas 7/7/14 são CSS por posição, contadas depois do filtro.
+// Reagendamento ("volta ao fluxo"): `reentra` gera uma 2ª cópia do card no novo horário,
+// e a cópia antiga some quando a nova entra (data-ate).
 
 export interface ItemCiclo {
   id: string;            // id do vídeo (ps-wNN-n-...)
@@ -18,6 +22,8 @@ export interface ItemCiclo {
   tema: string;          // slug da página filha /em-foco/<tema>/
   destinoProvisorio?: string; // usado só enquanto o tema não tem página
   imagem: string;        // /em-foco/img/<id>.webp (quadrado, 480 px)
+  publica?: string;      // ISO com fuso (AAAA-MM-DDTHH:MM:SS-03:00): horário do post − 30 min
+  reentra?: string;      // ISO: novo horário de entrada, quando o vídeo volta a ser agendado
 }
 
 export interface Ciclo {
@@ -57,6 +63,7 @@ function validarCiclo(c: any, arq: string): Ciclo {
     if (!it.resumo || it.resumo.length < 20) erros.push(`${p}.resumo curto`);
     if (!it.imagem?.startsWith('/em-foco/img/')) erros.push(`${p}.imagem fora de /em-foco/img/`);
     if (/utm_/i.test(it.destinoProvisorio ?? '')) erros.push(`${p}.destinoProvisorio não deve ter UTM (é posto no build)`);
+    for (const k of ['publica', 'reentra']) if (it[k] && isNaN(Date.parse(it[k]))) erros.push(`${p}.${k} inválido (ISO com fuso)`);
   });
   if (erros.length) throw new Error(`[em-foco] ${arq} inválido:\n  ${erros.join('\n  ')}`);
   return c as Ciclo;
@@ -142,4 +149,28 @@ export function cardsTemas(): CardTemaPagina[] {
       };
     })
     .sort((a, b) => b.data.localeCompare(a.data) || a.slug.localeCompare(b.slug));
+}
+
+// Lista única e cumulativa de cards do hub, mais novo primeiro (pelo horário de entrada).
+export interface CardHub extends ItemResolvido { de: number; ate?: number; chave: string }
+
+export const LIMITE_CARDS = 28; // 7 com imagem + 7 sem imagem + 14 só título
+
+export function cardsHub(): CardHub[] {
+  const cards: CardHub[] = [];
+  for (const [p, m] of Object.entries(arquivosCiclos)) {
+    const c = validarCiclo(m.default, p.replace(/^.*\//, ''));
+    for (const it of c.itens) {
+      const base = { ...it, ...resolverHref(it, c.ciclo) };
+      const de = Date.parse(it.publica ?? `${it.data}T11:30:00-03:00`); // sem horário: post padrão 12:00 − 30 min
+      if (it.reentra) {
+        const re = Date.parse(it.reentra);
+        cards.push({ ...base, de, ate: re, chave: `${it.id}-1` });
+        cards.push({ ...base, de: re, chave: `${it.id}-2` });
+      } else {
+        cards.push({ ...base, de, chave: it.id });
+      }
+    }
+  }
+  return cards.sort((a, b) => b.de - a.de);
 }
