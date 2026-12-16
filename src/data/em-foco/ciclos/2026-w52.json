@@ -1,0 +1,83 @@
+{
+  "ciclo": "2026-W52",
+  "titulo": "Planos de saúde: tipos, carência e regras",
+  "itens": [
+    {
+      "id": "ps-w52-1-plano-empresarial-30-vidas",
+      "data": "2026-12-20",
+      "tipo": "A",
+      "ancora": "plano-empresarial-30-vidas",
+      "chamada": "Plano de saúde empresarial: quando ele vem sem carência",
+      "resumo": "Com 30 ou mais beneficiários, a ANS garante isenção de carência para quem pede a entrada em até 30 dias da assinatura do contrato ou da entrada na empresa. Com até 29, pode haver carência.",
+      "tema": "plano-de-saude-empresarial",
+      "destinoProvisorio": "https://meu.painelsaude.com.br/pme/plano-de-saude-empresarial/",
+      "imagem": "/em-foco/img/ps-w52-1-plano-empresarial-30-vidas.webp"
+    },
+    {
+      "id": "ps-w52-2-plano-de-saude-mei",
+      "data": "2026-12-21",
+      "tipo": "A",
+      "ancora": "plano-de-saude-mei",
+      "chamada": "Plano de saúde MEI: dá para contratar pelo CNPJ?",
+      "resumo": "A ANS inclui o empresário individual entre os contratantes de plano coletivo empresarial, e o MEI, em regra, é empresário individual. Com até 29 beneficiários, pode haver carência.",
+      "tema": "plano-de-saude-empresarial",
+      "destinoProvisorio": "https://meu.painelsaude.com.br/pme/plano-de-saude-empresarial/",
+      "imagem": "/em-foco/img/ps-w52-2-plano-de-saude-mei.webp"
+    },
+    {
+      "id": "ps-w52-3-carencia-plano-de-saude",
+      "data": "2026-12-22",
+      "tipo": "A",
+      "ancora": "carencia-plano-de-saude",
+      "chamada": "Carência do plano de saúde: os 3 prazos máximos",
+      "resumo": "Os prazos máximos de carência são 24 horas para urgência e emergência, 300 dias para parto a termo e 180 dias para os demais casos. O contrato pode prever prazos menores.",
+      "tema": "plano-de-saude-empresarial",
+      "destinoProvisorio": "https://meu.painelsaude.com.br/pme/plano-de-saude-empresarial/",
+      "imagem": "/em-foco/img/ps-w52-3-carencia-plano-de-saude.webp"
+    },
+    {
+      "id": "ps-w52-4-tipos-de-plano-de-saude",
+      "data": "2026-12-23",
+      "tipo": "A",
+      "ancora": "tipos-de-plano-de-saude",
+      "chamada": "Tipos de plano de saúde: descubra qual é o seu",
+      "resumo": "São três tipos de contratação: individual ou familiar, coletivo empresarial e coletivo por adesão. O tipo muda as regras de carência e de reajuste e precisa constar no contrato.",
+      "tema": "plano-de-saude-empresarial",
+      "destinoProvisorio": "https://meu.painelsaude.com.br/pme/plano-de-saude-empresarial/",
+      "imagem": "/em-foco/img/ps-w52-4-tipos-de-plano-de-saude.webp"
+    },
+    {
+      "id": "ps-w52-5-plano-ambulatorial-internacao",
+      "data": "2026-12-24",
+      "tipo": "A",
+      "ancora": "plano-ambulatorial-internacao",
+      "chamada": "Plano de saúde ambulatorial cobre internação? Veja antes",
+      "resumo": "O plano ambulatorial cobre consultas, exames e procedimentos sem internação. Internação fica na cobertura hospitalar. As coberturas são ambulatorial, hospitalar (com ou sem obstetrícia) e odontológico.",
+      "tema": "plano-de-saude-empresarial",
+      "destinoProvisorio": "https://meu.painelsaude.com.br/pme/plano-de-saude-empresarial/",
+      "imagem": "/em-foco/img/ps-w52-5-plano-ambulatorial-internacao.webp"
+    },
+    {
+      "id": "ps-w52-6-plano-de-saude-demitido",
+      "data": "2026-12-25",
+      "tipo": "A",
+      "ancora": "plano-de-saude-demitido",
+      "chamada": "Plano de saúde de demitido: quanto tempo você pode ficar",
+      "resumo": "Quem é demitido sem justa causa e pagava parte do plano pode mantê-lo, assumindo o pagamento integral, por 1/3 do tempo de contribuição (mínimo 6, máximo 24 meses). A opção deve ser informada à empresa em até 30 dias.",
+      "tema": "plano-de-saude-empresarial",
+      "destinoProvisorio": "https://meu.painelsaude.com.br/pme/plano-de-saude-empresarial/",
+      "imagem": "/em-foco/img/ps-w52-6-plano-de-saude-demitido.webp"
+    },
+    {
+      "id": "ps-w52-7-reajuste-plano-de-saude",
+      "data": "2026-12-26",
+      "tipo": "A",
+      "ancora": "reajuste-plano-de-saude",
+      "chamada": "Reajuste do plano de saúde: quando a ANS põe limite",
+      "resumo": "No plano individual ou familiar, a ANS define o percentual máximo de reajuste anual. No coletivo com 30 ou mais beneficiários, o reajuste é negociado; com menos de 30, a operadora aplica um índice único ao grupo de contratos pequenos.",
+      "tema": "plano-de-saude-empresarial",
+      "destinoProvisorio": "https://meu.painelsaude.com.br/pme/plano-de-saude-empresarial/",
+      "imagem": "/em-foco/img/ps-w52-7-reajuste-plano-de-saude.webp"
+    }
+  ]
+}
