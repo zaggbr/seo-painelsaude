@@ -11,7 +11,8 @@
       "resumo": "Com 30 ou mais beneficiários, a ANS garante isenção de carência para quem pede a entrada em até 30 dias da assinatura do contrato ou da entrada na empresa. Com até 29, pode haver carência.",
       "tema": "plano-de-saude-empresarial",
       "destinoProvisorio": "https://meu.painelsaude.com.br/pme/plano-de-saude-empresarial/",
-      "imagem": "/em-foco/img/ps-w52-1-plano-empresarial-30-vidas.webp"
+      "imagem": "/em-foco/img/ps-w52-1-plano-empresarial-30-vidas.webp",
+      "publica": "2026-12-20T11:30:00-03:00"
     },
     {
       "id": "ps-w52-2-plano-de-saude-mei",
@@ -22,7 +23,8 @@
       "resumo": "A ANS inclui o empresário individual entre os contratantes de plano coletivo empresarial, e o MEI, em regra, é empresário individual. Com até 29 beneficiários, pode haver carência.",
       "tema": "plano-de-saude-empresarial",
       "destinoProvisorio": "https://meu.painelsaude.com.br/pme/plano-de-saude-empresarial/",
-      "imagem": "/em-foco/img/ps-w52-2-plano-de-saude-mei.webp"
+      "imagem": "/em-foco/img/ps-w52-2-plano-de-saude-mei.webp",
+      "publica": "2026-12-21T11:30:00-03:00"
     },
     {
       "id": "ps-w52-3-carencia-plano-de-saude",
@@ -33,7 +35,8 @@
       "resumo": "Os prazos máximos de carência são 24 horas para urgência e emergência, 300 dias para parto a termo e 180 dias para os demais casos. O contrato pode prever prazos menores.",
       "tema": "plano-de-saude-empresarial",
       "destinoProvisorio": "https://meu.painelsaude.com.br/pme/plano-de-saude-empresarial/",
-      "imagem": "/em-foco/img/ps-w52-3-carencia-plano-de-saude.webp"
+      "imagem": "/em-foco/img/ps-w52-3-carencia-plano-de-saude.webp",
+      "publica": "2026-12-22T11:30:00-03:00"
     },
     {
       "id": "ps-w52-4-tipos-de-plano-de-saude",
@@ -44,7 +47,8 @@
       "resumo": "São três tipos de contratação: individual ou familiar, coletivo empresarial e coletivo por adesão. O tipo muda as regras de carência e de reajuste e precisa constar no contrato.",
       "tema": "plano-de-saude-empresarial",
       "destinoProvisorio": "https://meu.painelsaude.com.br/pme/plano-de-saude-empresarial/",
-      "imagem": "/em-foco/img/ps-w52-4-tipos-de-plano-de-saude.webp"
+      "imagem": "/em-foco/img/ps-w52-4-tipos-de-plano-de-saude.webp",
+      "publica": "2026-12-23T11:30:00-03:00"
     },
     {
       "id": "ps-w52-5-plano-ambulatorial-internacao",
@@ -55,7 +59,8 @@
       "resumo": "O plano ambulatorial cobre consultas, exames e procedimentos sem internação. Internação fica na cobertura hospitalar. As coberturas são ambulatorial, hospitalar (com ou sem obstetrícia) e odontológico.",
       "tema": "plano-de-saude-empresarial",
       "destinoProvisorio": "https://meu.painelsaude.com.br/pme/plano-de-saude-empresarial/",
-      "imagem": "/em-foco/img/ps-w52-5-plano-ambulatorial-internacao.webp"
+      "imagem": "/em-foco/img/ps-w52-5-plano-ambulatorial-internacao.webp",
+      "publica": "2026-12-24T11:30:00-03:00"
     },
     {
       "id": "ps-w52-6-plano-de-saude-demitido",
@@ -66,7 +71,8 @@
       "resumo": "Quem é demitido sem justa causa e pagava parte do plano pode mantê-lo, assumindo o pagamento integral, por 1/3 do tempo de contribuição (mínimo 6, máximo 24 meses). A opção deve ser informada à empresa em até 30 dias.",
       "tema": "plano-de-saude-empresarial",
       "destinoProvisorio": "https://meu.painelsaude.com.br/pme/plano-de-saude-empresarial/",
-      "imagem": "/em-foco/img/ps-w52-6-plano-de-saude-demitido.webp"
+      "imagem": "/em-foco/img/ps-w52-6-plano-de-saude-demitido.webp",
+      "publica": "2026-12-25T11:30:00-03:00"
     },
     {
       "id": "ps-w52-7-reajuste-plano-de-saude",
@@ -77,7 +83,8 @@
       "resumo": "No plano individual ou familiar, a ANS define o percentual máximo de reajuste anual. No coletivo com 30 ou mais beneficiários, o reajuste é negociado; com menos de 30, a operadora aplica um índice único ao grupo de contratos pequenos.",
       "tema": "plano-de-saude-empresarial",
       "destinoProvisorio": "https://meu.painelsaude.com.br/pme/plano-de-saude-empresarial/",
-      "imagem": "/em-foco/img/ps-w52-7-reajuste-plano-de-saude.webp"
+      "imagem": "/em-foco/img/ps-w52-7-reajuste-plano-de-saude.webp",
+      "publica": "2026-12-26T11:30:00-03:00"
     }
   ]
 }
