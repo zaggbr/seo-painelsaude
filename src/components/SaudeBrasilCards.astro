@@ -1,0 +1,35 @@
+---
+// Cards do hub /saude-no-brasil/. Lê src/data/saude-no-brasil.json e mostra só os itens
+// do pilar pedido com "publicado": true. Página nova entra editando só o JSON.
+import itens from '../data/saude-no-brasil.json';
+
+export interface Props {
+  pilar: string;
+}
+const { pilar } = Astro.props;
+const cards = itens.filter((i) => i.pilar === pilar && i.publicado === true);
+---
+{cards.length > 0 && (
+  <ul class="sb-cards">
+    {cards.map((c) => (
+      <li>
+        <a class="sb-card" href={c.url}>
+          <span class="sb-titulo">{c.titulo}</span>
+          <span class="sb-resumo">{c.resumo}</span>
+          <span class="sb-cta" aria-hidden="true">Ler →</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .sb-cards { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @media (min-width: 640px) { .sb-cards { grid-template-columns: 1fr 1fr; } }
+  .sb-cards > li { display: flex; }
+  .sb-card { flex: 1; display: flex; flex-direction: column; gap: 0.4rem; padding: 1rem 1.1rem; border: 1px solid #e2e8f0; border-top: 4px solid #1565c0; border-radius: 8px; background: #fff; text-decoration: none; color: inherit; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .sb-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  .sb-titulo { font-weight: 700; font-size: 1.05rem; color: #111; line-height: 1.3; }
+  .sb-resumo { color: #555; font-size: 0.95rem; line-height: 1.5; }
+  .sb-cta { margin-top: auto; color: #1565c0; font-weight: 600; font-size: 0.9rem; }
+</style>

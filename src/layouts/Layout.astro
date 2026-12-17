@@ -75,8 +75,10 @@ const ogType = type === 'article' ? 'article' : 'website';
     <link rel="manifest" href="https://seo-painelsaude.pages.dev/site.webmanifest" />
     <meta name="theme-color" content="#1565c0" />
 
-    <!-- AdSense: script manual — sem ?client= no src para não ativar Auto Ads -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
+    <!-- AdSense: ?client= ativa o Auto Ads só para o vignette (interstitial ao navegar).
+         No AdSense, painelsaude.com.br: "Anúncios na página" DESLIGADO, só "Vinhetas" ligado.
+         Os blocos fixos continuam manuais (.zgc-ad-bloco). -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6307491010120109" crossorigin="anonymous"></script>
     <style>
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body { font-family: system-ui, sans-serif; color: #1a1a1a; line-height: 1.6; font-display: swap; }

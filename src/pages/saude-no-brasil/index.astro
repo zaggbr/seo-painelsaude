@@ -1,0 +1,96 @@
+---
+// Hub "Saúde no Brasil": indústria, economia e SUS.
+// Texto fixo (aprovado); os cards vêm de src/data/saude-no-brasil.json via SaudeBrasilCards.
+// Anúncio: só o bloco do rodapé do Layout (padrão dos silos do PainelSaúde; o vignette vem do Auto Ads).
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SaudeBrasilCards from '../../components/SaudeBrasilCards.astro';
+import itens from '../../data/saude-no-brasil.json';
+
+const BASE = 'https://painelsaude.com.br';
+const canonical = `${BASE}/saude-no-brasil/`;
+const titulo = 'Saúde no Brasil: indústria, economia e SUS | PainelSaúde';
+const descricao = 'Especial PainelSaúde sobre a saúde no Brasil como setor econômico e como política pública: complexo industrial, indicadores, financiamento e SUS, com fonte e data em cada dado.';
+const REVISADO_ISO = '2026-12-17';
+const REVISADO_BR = '17/12/2026';
+
+const publicados = itens.filter((i) => i.publicado === true);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Saúde no Brasil: indústria, economia e SUS',
+  description: descricao,
+  url: canonical,
+  inLanguage: 'pt-BR',
+  dateModified: REVISADO_ISO,
+  publisher: {
+    '@type': 'Organization',
+    name: 'PainelSaúde',
+    url: BASE,
+    logo: { '@type': 'ImageObject', url: 'https://seo-painelsaude.pages.dev/painelsaude-logo-horizontal.png' },
+  },
+  hasPart: publicados.map((i) => ({ '@type': 'WebPage', name: i.titulo, url: i.url })),
+};
+
+// BreadcrumbList em JSON-LD sai do Schema.astro do Layout (prop breadcrumbs)
+const breadcrumbs = [
+  { name: 'Início', item: `${BASE}/` },
+  { name: 'Saúde no Brasil', item: canonical },
+];
+const breadcrumbsVisiveis = [
+  { name: 'Início', url: `${BASE}/` },
+  { name: 'Saúde no Brasil' },
+];
+---
+<Layout title={titulo} description={descricao} canonical={canonical} breadcrumbs={breadcrumbs}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <article class="sb-hub">
+    <Breadcrumbs breadcrumbs={breadcrumbsVisiveis} />
+
+    <h1>Saúde no Brasil: indústria, economia e SUS</h1>
+    <p class="sb-revisado">Revisado em <time datetime={REVISADO_ISO}>{REVISADO_BR}</time></p>
+
+    <p>A saúde é, ao mesmo tempo, o maior sistema público de atendimento do país e um dos setores mais intensivos em tecnologia da economia brasileira. Este especial do PainelSaúde reúne as duas faces: a indústria que produz medicamentos, vacinas e equipamentos, e o Sistema Único de Saúde (SUS), que é o principal comprador dessa indústria e a política pública que garante acesso a toda a população.</p>
+
+    <section aria-labelledby="sb-numeros">
+      <h2 id="sb-numeros">Números para começar</h2>
+      <ul class="sb-numeros">
+        <li><strong>9,7% do PIB</strong> foi a despesa total com bens e serviços de saúde em 2021 (<a href="https://www.ibge.gov.br/estatisticas/sociais/saude/9056-conta-satelite-de-saude.html" rel="noopener" target="_blank">IBGE, Conta-Satélite de Saúde</a>)</li>
+        <li><strong>46,19%</strong> das necessidades nacionais em saúde foram atendidas por produção no Brasil até 2025; a meta é 50% em 2026 e 70% em 2033 (<a href="https://agenciagov.ebc.com.br/noticias/202612/em-tres-anos-nib-supera-maioria-das-metas-previstas-para-2026" rel="noopener" target="_blank">MDIC</a>; <a href="https://agenciagov.ebc.com.br/noticias/202401/conheca-os-resultados-da-saude-dentro-da-nova-politica-industrial" rel="noopener" target="_blank">meta de 2033</a>)</li>
+        <li><strong>94 Parcerias para o Desenvolvimento Produtivo</strong> estavam vigentes em novembro de 2026 (<a href="https://www.gov.br/saude/pt-br/composicao/sectics/pdp/painel" rel="noopener" target="_blank">Ministério da Saúde</a>)</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="sb-industria">
+      <h2 id="sb-industria">Indústria e economia da saúde</h2>
+      <p>Como o país produz (e importa) o que o sistema de saúde consome, quais são as metas da política industrial e onde estão os gargalos.</p>
+      <SaudeBrasilCards pilar="Indústria e economia da saúde" />
+    </section>
+
+    <section aria-labelledby="sb-sus">
+      <h2 id="sb-sus">SUS como política pública</h2>
+      <p>Financiamento, cobertura e programas do SUS, e os serviços que o cidadão usa no dia a dia.</p>
+      <SaudeBrasilCards pilar="SUS como política pública" />
+    </section>
+
+    <section aria-labelledby="sb-metodo">
+      <h2 id="sb-metodo">Como produzimos este especial</h2>
+      <p>Cada número tem fonte oficial com link e ano de referência. Quando as fontes divergem, mostramos a faixa. Os indicadores são revisados quando os órgãos oficiais publicam dados novos. <a href="https://painelsaude.com.br/como-produzimos/">Como produzimos</a></p>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .sb-hub { max-width: 860px; margin: 0 auto; }
+  .sb-hub h1 { font-size: 2rem; font-weight: 800; line-height: 1.15; color: #111; margin: 0 0 0.4rem; }
+  .sb-revisado { font-size: 0.85rem; color: #666; margin: 0 0 1.25rem; }
+  .sb-hub > p { font-size: 1.05rem; color: #333; margin-bottom: 1rem; }
+  .sb-hub section { margin-top: 2.25rem; }
+  .sb-hub h2 { font-size: 1.35rem; font-weight: 800; color: #222; margin: 0 0 0.75rem; }
+  .sb-hub section > p { color: #444; }
+  .sb-numeros { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+  .sb-numeros li { padding: 0.85rem 1rem; background: #f5f8fc; border-left: 4px solid #1565c0; border-radius: 6px; line-height: 1.5; }
+  .sb-numeros strong { color: #0d47a1; }
+</style>

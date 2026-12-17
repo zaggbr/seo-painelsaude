@@ -40,6 +40,8 @@ var worker_default = {
         path.startsWith("/responde/") ||
         path === "/em-foco" ||
         path.startsWith("/em-foco/") ||
+        path === "/saude-no-brasil" ||
+        path.startsWith("/saude-no-brasil/") ||
         path.startsWith("/sitemap-em-foco") ||
         path.startsWith("/_astro") ||
         path.startsWith("/sitemap-planos") ||
