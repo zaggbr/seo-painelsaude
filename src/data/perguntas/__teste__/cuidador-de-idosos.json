@@ -1,0 +1,64 @@
+{
+  "silo": "cuidador-de-idosos",
+  "nome": "Cuidador de idosos",
+  "titulo": "Perguntas sobre cuidador de idosos",
+  "intro": "Dados de teste. Dúvidas frequentes de quem cuida de uma pessoa idosa em casa ou trabalha como cuidador, respondidas de forma direta.",
+  "url_guia": null,
+  "curso": {
+    "nome": "Curso de Cuidador de Idosos (teste)",
+    "url": "https://educta.com.br/",
+    "imagem": "/img/__teste__/curso.webp"
+  },
+  "perguntas": [
+    {
+      "id": "quedas-festas",
+      "pergunta": "Como evitar quedas de idosos nas festas de fim de ano?",
+      "termo": "como evitar quedas de idosos",
+      "letra": "A",
+      "subtema": "Segurança em casa",
+      "resposta_curta": "Deixe os caminhos livres de fios, tapetes soltos e enfeites no chão, mantenha a casa bem iluminada à noite e ofereça um lugar firme para sentar. Calçados fechados e antiderrapantes ajudam muito. Atenção extra ao álcool e a remédios que dão sono, porque aumentam o risco de tontura.",
+      "resposta_md": "Nas festas a casa muda: chegam móveis extras, enfeites e muita gente circulando. Vale fazer uma ronda antes dos convidados chegarem.\n\n- Recolha fios de pisca-pisca e extensões do caminho.\n- Prenda ou retire tapetes pequenos.\n- Deixe uma luz acesa no trajeto até o banheiro.\n\nSe a pessoa já caiu antes, **converse com a equipe de saúde** sobre exercícios de equilíbrio. Veja também a [central de perguntas](/perguntas/).",
+      "fontes": [
+        { "nome": "Ministério da Saúde: prevenção de quedas em idosos", "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/q/quedas" },
+        { "nome": "Organização Mundial da Saúde: quedas", "url": "https://www.who.int/news-room/fact-sheets/detail/falls" }
+      ],
+      "sensivel": true,
+      "proximo_passo": { "tipo": "silo", "texto": "Quanto ganha um cuidador de idosos?", "url": "#salario-cuidador" },
+      "video": { "youtube_id": "aqz-KE-bpKQ", "miniatura": "/img/__teste__/q1.webp", "publicado": "2026-12-20" },
+      "semana": "2026-W52",
+      "revisado": "2026-12-18"
+    },
+    {
+      "id": "salario-cuidador",
+      "pergunta": "Quanto ganha um cuidador de idosos?",
+      "termo": "salário cuidador de idosos",
+      "letra": "C",
+      "resposta_curta": "O valor muda bastante com a cidade, a jornada e o tipo de contratação. Quem trabalha registrado em casa de família recebe pelo menos o salário mínimo, com direitos como férias e décimo terceiro. Cuidadores com curso e experiência costumam conseguir valores maiores e mais vagas.",
+      "resposta_md": "Três coisas pesam mais no valor: a **jornada** (diurna, noturna ou plantão de 12x36), a **cidade** e se o trabalho é registrado.\n\nQuem cuida de idosos com mais dependência costuma receber mais, porque o trabalho exige mais preparo. Um curso livre ajuda a mostrar esse preparo na entrevista.",
+      "fontes": [
+        { "nome": "Ministério do Trabalho: Classificação Brasileira de Ocupações", "url": "https://www.gov.br/trabalho-e-emprego/pt-br" }
+      ],
+      "sensivel": false,
+      "proximo_passo": { "tipo": "curso", "texto": "Quer trabalhar como cuidador?", "url": "https://educta.com.br/" },
+      "video": { "youtube_id": null, "miniatura": "/img/__teste__/q2.webp", "publicado": "2026-12-18" },
+      "semana": "2026-W52",
+      "revisado": "2026-12-18"
+    },
+    {
+      "id": "cuidador-precisa-curso",
+      "pergunta": "Precisa de curso para ser cuidador de idosos?",
+      "termo": "cuidador de idosos precisa de curso",
+      "letra": "B",
+      "resposta_curta": "Não existe um diploma obrigatório para trabalhar como cuidador de idosos no Brasil. Mesmo assim, muitas famílias e empresas pedem um curso livre, porque ele ensina higiene, alimentação, mudança de posição, primeiros socorros e como agir em situações de risco no dia a dia.",
+      "resposta_md": "A ocupação é reconhecida, mas a formação não é exigida por lei para começar. Na prática, o curso pesa na hora de conseguir a primeira vaga.\n\nProcure um curso com carga horária clara e conteúdo prático.",
+      "fontes": [
+        { "nome": "Ministério da Saúde: Guia Prático do Cuidador", "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_pratico_cuidador.pdf" }
+      ],
+      "sensivel": false,
+      "proximo_passo": { "tipo": "guia", "texto": "Leia o guia sobre cuidador de idosos", "url": "/perguntas/" },
+      "video": { "youtube_id": null, "miniatura": "/img/__teste__/q3.webp", "publicado": "2026-12-10" },
+      "semana": "2026-W50",
+      "revisado": "2026-12-10"
+    }
+  ]
+}

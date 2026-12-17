@@ -1,0 +1,98 @@
+---
+import VideoFachada from './VideoFachada.astro';
+import CaixaCurso from './CaixaCurso.astro';
+import { mdParaHtml } from '../../lib/perguntas/md.mjs';
+import { AVISO_SENSIVEL, dataBR, type Pergunta, type Silo } from '../../lib/perguntas/carregar';
+
+interface Props {
+  p: Pergunta;
+  silo: Silo;
+  eager?: boolean;
+}
+const { p, silo, eager = false } = Astro.props;
+const pp = p.proximo_passo;
+---
+<article id={p.id} class="pg-item">
+  <h2>{p.pergunta}</h2>
+  <p class="pg-curta">{p.resposta_curta}</p>
+
+  <VideoFachada youtubeId={p.video.youtube_id} miniatura={p.video.miniatura} titulo={p.pergunta} eager={eager} />
+
+  <div class="pg-md" set:html={mdParaHtml(p.resposta_md)} />
+
+  {p.sensivel && <p class="pg-aviso">{AVISO_SENSIVEL}</p>}
+
+  {pp.tipo === 'curso' && silo.curso ? (
+    <CaixaCurso curso={{ ...silo.curso, url: pp.url }} silo={silo.silo} chamada={pp.texto} />
+  ) : (
+    <p class="pg-proximo"><a href={pp.url}>{pp.texto}</a></p>
+  )}
+
+  <div class="pg-ref">
+    <h3>Referências</h3>
+    <ul>
+      {p.fontes.map((f) => <li><a href={f.url} rel="noopener">{f.nome}</a></li>)}
+    </ul>
+  </div>
+
+  <p class="pg-rev">Revisado em <time datetime={p.revisado}>{dataBR(p.revisado)}</time></p>
+</article>
+
+<style>
+  .pg-item {
+    padding: 1.5rem 0 1.25rem;
+    border-top: 1px solid #e2e8f0;
+    scroll-margin-top: 1rem;
+  }
+  .pg-item:target {
+    border: 2px solid #1565c0;
+    border-radius: 12px;
+    padding: 1.25rem 1rem 1rem;
+    background: #f7fbff;
+  }
+  .pg-item h2 {
+    font-size: 1.3rem;
+    line-height: 1.3;
+    color: #0d1b2a;
+    margin: 0 0 0.75rem;
+  }
+  .pg-curta {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #1a1a1a;
+    margin: 0 0 0.5rem;
+  }
+  .pg-md { line-height: 1.75; color: #333; }
+  .pg-md :global(p), .pg-md :global(ul), .pg-md :global(ol) { margin: 0.75rem 0; }
+  .pg-md :global(ul), .pg-md :global(ol) { padding-left: 1.4rem; }
+  .pg-md :global(li) { margin: 0.3rem 0; }
+  .pg-aviso {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem;
+    color: #78350f;
+    margin: 1rem 0;
+  }
+  .pg-proximo { margin: 1rem 0; font-weight: 600; }
+  .pg-proximo a { color: #1565c0; text-decoration: none; }
+  .pg-proximo a::before { content: '→ '; }
+  .pg-proximo a:hover { text-decoration: underline; }
+  .pg-ref {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 0.85rem;
+    color: #555;
+  }
+  .pg-ref h3 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+    margin: 0 0 0.35rem;
+  }
+  .pg-ref ul { list-style: none; padding: 0; margin: 0; }
+  .pg-ref li { margin: 0.15rem 0; }
+  .pg-ref a { color: #475569; }
+  .pg-rev { font-size: 0.8rem; color: #64748b; margin: 0.5rem 0 0; }
+</style>

@@ -1,0 +1,155 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CaixaCurso from '../../components/perguntas/CaixaCurso.astro';
+import {
+  SILOS, SEMANA_ATUAL, TOTAL_PERGUNTAS, MODO_TESTE, BASE, EDITORIAL,
+  urlSilo, urlPergunta, lastmodGeral, dataBR, infoImagem,
+} from '../../lib/perguntas/carregar';
+
+const canonical = `${BASE}/perguntas/`;
+const breadcrumbs = [
+  { name: 'PainelSaúde', url: '/', item: `${BASE}/` },
+  { name: 'Perguntas', item: canonical },
+];
+
+// Desta semana: perguntas de todos os silos com a semana de _semana.json
+const daSemana = SEMANA_ATUAL
+  ? SILOS.flatMap((s) => s.perguntas.filter((p) => p.semana === SEMANA_ATUAL).map((p) => ({ s, p })))
+      .sort((a, b) => b.p.video.publicado.localeCompare(a.p.video.publicado))
+  : [];
+
+// Por assunto: silo com mais atividade recente primeiro
+const porAssunto = [...SILOS].sort((a, b) =>
+  (b.perguntas[0]?.video.publicado ?? '').localeCompare(a.perguntas[0]?.video.publicado ?? ''));
+
+const comCurso = SILOS.filter((s) => s.curso);
+const atualizado = lastmodGeral();
+const vazio = TOTAL_PERGUNTAS === 0;
+---
+<Layout
+  title="Perguntas sobre profissões e cuidados em saúde | PainelSaúde"
+  rawTitle
+  description="Respostas diretas às perguntas dos vídeos do PainelSaúde sobre profissões, cuidados e direitos em saúde, com referências oficiais."
+  canonical={canonical}
+  breadcrumbs={breadcrumbs as any}
+  robots={MODO_TESTE || vazio ? 'noindex, follow' : undefined}
+>
+  <div class="pc-wrap">
+    <Breadcrumbs breadcrumbs={breadcrumbs} />
+
+    <h1>Perguntas sobre profissões e cuidados em saúde</h1>
+    <p class="pc-intro">
+      As dúvidas que aparecem nos nossos vídeos, respondidas em poucas linhas e com referências oficiais.
+      Escolha um assunto ou comece pelas perguntas desta semana.
+    </p>
+    {atualizado && (
+      <p class="pc-editorial">
+        Responsável: <a href={EDITORIAL.url}>{EDITORIAL.nome}</a> · Atualizado em <time datetime={atualizado}>{dataBR(atualizado)}</time>
+      </p>
+    )}
+
+    {daSemana.length > 0 && (
+      <section class="pc-sec">
+        <h2>Desta semana</h2>
+        <ul class="pc-cards">
+          {daSemana.map(({ s, p }, i) => {
+            const info = p.video.miniatura ? infoImagem(p.video.miniatura) : null;
+            return (
+              <li class="pc-card">
+                <a href={urlPergunta(s.silo, p.id)}>
+                  {info && (
+                    <img src={p.video.miniatura} width={info.width} height={info.height} alt=""
+                      loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+                  )}
+                  <span class="pc-card-txt">
+                    <span class="pc-card-silo">{s.nome}</span>
+                    <span class="pc-card-q">{p.pergunta}</span>
+                    <span class="pc-card-a">{p.resposta_curta}</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+
+    {porAssunto.length > 0 && (
+      <section class="pc-sec">
+        <h2>Por assunto</h2>
+        <ul class="pc-silos">
+          {porAssunto.map((s) => (
+            <li class="pc-silo">
+              <h3><a href={urlSilo(s.silo)}>{s.nome}</a> <span class="pc-n">{s.perguntas.length} {s.perguntas.length === 1 ? 'pergunta' : 'perguntas'}</span></h3>
+              <ul>
+                {s.perguntas.slice(0, 3).map((p) => <li><a href={urlPergunta(s.silo, p.id)}>{p.pergunta}</a></li>)}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {vazio && <p class="pc-vazio">As primeiras perguntas chegam em breve.</p>}
+
+    {comCurso.length > 0 && (
+      <section class="pc-sec">
+        <h2>Cursos relacionados</h2>
+        {comCurso.map((s) => <CaixaCurso curso={s.curso!} silo={s.silo} chamada={s.nome} />)}
+      </section>
+    )}
+  </div>
+</Layout>
+
+<style>
+  .pc-wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); line-height: 1.2; color: #0d1b2a; margin: 0 0 0.75rem; }
+  .pc-intro { font-size: 1.05rem; line-height: 1.7; color: #444; margin: 0 0 0.75rem; }
+  .pc-editorial { font-size: 0.82rem; color: #64748b; margin: 0 0 1rem; }
+  .pc-editorial a { color: #475569; }
+  .pc-sec { margin: 2rem 0; }
+  .pc-sec > h2 {
+    font-size: 1.3rem;
+    color: #0d1b2a;
+    margin: 0 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  .pc-cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  .pc-card a {
+    display: flex;
+    gap: 1rem;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 0.75rem;
+    background: #fff;
+  }
+  .pc-card a:hover, .pc-card a:focus-visible { border-color: #1565c0; }
+  .pc-card img {
+    width: 96px;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+    background: #0d1b2a;
+  }
+  .pc-card-txt { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+  .pc-card-silo { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #1565c0; }
+  .pc-card-q { font-weight: 700; color: #0d1b2a; line-height: 1.35; }
+  .pc-card-a { font-size: 0.92rem; color: #475569; line-height: 1.55; }
+  .pc-silos { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .pc-silo { border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem 1.25rem; }
+  .pc-silo h3 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+  .pc-silo h3 a { color: #0d1b2a; text-decoration: none; }
+  .pc-silo h3 a:hover { color: #1565c0; }
+  .pc-n { display: block; font-size: 0.78rem; font-weight: 500; color: #64748b; }
+  .pc-silo ul { list-style: none; padding: 0; margin: 0; }
+  .pc-silo li { margin: 0.35rem 0; line-height: 1.4; font-size: 0.92rem; }
+  .pc-silo li a { color: #1565c0; text-decoration: none; }
+  .pc-silo li a:hover { text-decoration: underline; }
+  .pc-vazio { color: #64748b; margin: 2rem 0; }
+</style>

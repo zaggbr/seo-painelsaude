@@ -3,6 +3,7 @@ import CookieBanner from "../components/CookieBanner.astro";
 import EductaLink from "../components/EductaLink.astro";
 import { extractFromContent } from "../utils/seo.js";
 import Schema from "../components/Schema.astro";
+import { TOTAL_PERGUNTAS } from "../lib/perguntas/carregar";
 
 export interface Props {
   title?: string;
@@ -14,12 +15,14 @@ export interface Props {
   excerpt?: string;
   content?: string;
   breadcrumbs?: { name: string; item: string }[];
+  robots?: string;      // ex.: "noindex, follow"
+  rawTitle?: boolean;   // true = usa o title como está, sem " | Painel Saúde"
 }
-const { title, description, canonical, image, ogImage: propOgImage, type, excerpt, content, breadcrumbs } = Astro.props;
+const { title, description, canonical, image, ogImage: propOgImage, type, excerpt, content, breadcrumbs, robots, rawTitle } = Astro.props;
 
 const baseTitle = title || "Painel Saúde";
 const siteName = "Painel Saúde";
-const pageTitle = baseTitle.length > 50 
+const pageTitle = rawTitle || baseTitle.length > 50 
   ? baseTitle 
   : `${baseTitle} | ${siteName}`;
 
@@ -39,6 +42,7 @@ const ogType = type === 'article' ? 'article' : 'website';
     
     <title>{pageTitle}</title>
     {metaDescription && <meta name="description" content={metaDescription} />}
+    {robots && <meta name="robots" content={robots} />}
     <link rel="canonical" href={canonicalURL} />
     
     <!-- Open Graph -->
@@ -253,6 +257,7 @@ const ogType = type === 'article' ? 'article' : 'website';
             <li><a href="https://meu.painelsaude.com.br/bula/">Bulas de Remédios</a></li>
             <li><a href="https://painelsaude.com.br/simuladores/posso-me-aposentar">Posso me Aposentar?</a></li>
             <li><a href="https://painelsaude.com.br/simuladores/quanto-vou-receber-inss">Valor da Aposentadoria</a></li>
+            {TOTAL_PERGUNTAS > 0 && <li><a href="https://painelsaude.com.br/perguntas/">Perguntas dos vídeos</a></li>}
           </ul>
         </div>
         <div class="footer-col">
