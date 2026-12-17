@@ -34,7 +34,8 @@ var worker_default = {
 
     // ── Silos Astro + assets + sitemaps + home → seo-painelsaude ──
     if (path === "/" ||
-        path.startsWith("/planos") ||
+        path === "/planos" ||
+        path.startsWith("/planos/") ||
         path.startsWith("/simuladores") ||
         path === "/responde" ||
         path.startsWith("/responde/") ||
